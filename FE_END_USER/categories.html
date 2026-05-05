@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Điểm đến - Tour</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: Tour
+  * Template URL: https://bootstrapmade.com/tour-bootstrap-travel-website-template/
+  * Updated: Jul 01 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="index-page">
+  <!-- Header -->
+  <div id="header"></div>
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header').innerHTML = data;
+
+        let account = null;
+        try {
+          account = JSON.parse(sessionStorage.getItem('accountSession'));
+        } catch (e) {
+          sessionStorage.removeItem('accountSession');
+        }
+
+        const btnLogin = document.querySelector('.btn-login');
+
+        if (account && btnLogin) {
+          btnLogin.textContent = 'Đăng xuất';
+          btnLogin.href = '#';
+          btnLogin.onclick = logout;
+        }
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const menuLinks = document.querySelectorAll('#mainMenu a');
+
+        menuLinks.forEach(link => {
+          const linkPage = link.getAttribute('href');
+
+          if (linkPage === currentPage) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      });
+  </script>
+  <script>
+    function logout() {
+      // Xóa token & thông tin user
+      sessionStorage.removeItem('token');
+      sessionStorage.removeItem('accountSession');
+      alert('Bạn đã đăng xuất');
+      window.location.href = 'index.html';
+    }
+  </script>
+  
+  <main class="main">
+    <!-- Page Title -->
+    <div class="page-title"
+      style="background-image: url(https://images.pexels.com/photos/1054218/pexels-photo-1054218.jpeg);">
+      <div class="container">
+        <h1 style="color: aliceblue;">Danh mục du lịch</h1>
+        <p>Khám phá các danh mục chuyến đi phù hợp với sở thích của bạn</p>
+      </div>
+    </div>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+      <div class="container">
+        <div class="categories-grid" id="categoriesContainer">
+          
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let categories = [];
+
+    async function fetchCategories() {
+      try {
+        const response = await fetch('http://localhost:8888/api/categories');
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        categories = data.result;
+        renderCategories(); // gọi render ngay sau khi fetch xong
+      } catch (error) {
+        console.error('Lỗi khi fetch categories:', error);
+      }
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('categoriesContainer');
+      container.innerHTML = '';
+
+      categories.forEach(category => {
+        const categoryCard = document.createElement('div');
+        categoryCard.classList.add('category-card');
+        categoryCard.style.cursor = 'pointer'; // Thêm con trỏ pointer
+
+        // Dọn sạch HTML và giới hạn mô tả
+        let plainDescription = new DOMParser()
+          .parseFromString(category.description || '', 'text/html')
+          .body.textContent || '';
+
+        // Luôn gán giá trị cho shortDesc
+        let shortDesc = plainDescription.length > 50
+          ? plainDescription.substring(0, 50).trim() + '...'
+          : plainDescription;
+
+
+        // Ảnh mặc định nếu thiếu
+        const imageURL = category.imageURL && category.imageURL.trim() !== ''
+          ? category.imageURL
+          : 'https://tse4.mm.bing.net/th/id/OIP.LSmqAKrcH2Zbx2oYmeuYSwHaEK?rs=1&pid=ImgDetMain&o=7&rm=3';
+
+        categoryCard.innerHTML = `
+          <div class="category-image">
+            <img src="${imageURL}" alt="${category.categoryName}" loading="lazy">
+            <div class="category-overlay"></div>
+          </div>
+          <div class="category-content">
+            <h3 class="category-name">${category.categoryName}</h3>
+            <p class="category-description">${shortDesc}</p>
+            <a href="#" class="category-link">Khám phá ngay <i class="bi bi-arrow-right"></i></a>
+          </div>
+        `;
+
+        // Thêm sự kiện click cho toàn bộ card
+        categoryCard.addEventListener('click', (event) => {
+          event.preventDefault();
+
+          // Lưu thông tin cần thiết vào session
+          sessionStorage.setItem('selectedCategory', JSON.stringify({
+            id: category.id,
+            imageURL,
+            categoryName: category.categoryName,
+            description: plainDescription
+          }));
+
+          // Chuyển trang
+          window.location.href = `/category-items.html?id=${category.id}`;
+        });
+
+        container.appendChild(categoryCard);
+      });
+    }
+    document.addEventListener('DOMContentLoaded', fetchCategories);
+  </script>
+
+
+  <footer id="footer" class="footer position-relative dark-background">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="d-flex align-items-center">
+            <span class="sitename">TravelGo</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Số 298 Đường Cầu Diễn, Phường Tây Tựu, Hà Nội</p>
+            <p class="mt-3"><strong>Điện thoại:</strong> <span>0243.7655.999</span></p>
+            <p><strong>Tax:</strong> <span>0123456789</span></p>
+            <p><strong>Email:</strong> <span>helpdesktravelapp@gmail.com</span></p>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Liên kết hữu ích</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Trang chủ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Về chúng tôi</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Dịch vụ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Điều khoản dịch vụ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Dịch vụ của chúng tôi</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Thiết kế web</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Phát triển web</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Quản lý sản phẩm</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Tiếp thị</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12">
+          <h4>Theo dõi chúng tôi</h4>
+          <p>Theo dõi để nhận những thông tin, mẹo và khuyến mãi hấp dẫn từ chúng tôi.</p>
+          <div class="social-links d-flex">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Bản quyền</span> <strong class="px-1 sitename">MyWebsite</strong> <span>Mọi quyền được bảo lưu</span>
+      </p>
+      <div class="credits">
+        Thiết kế bởi <a href="https://bootstrapmade.com/">Nhóm 5 - Lập trình web bằng Java</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>

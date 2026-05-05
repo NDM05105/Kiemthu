@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Trang chủ - Travel Go</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- lịch -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <!-- =======================================================
+  * Template Name: Tour
+  * Template URL: https://bootstrapmade.com/tour-bootstrap-travel-website-template/
+  * Updated: Jul 01 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+  <style>
+    .voucher-section {
+  background: #f6fefe;
+  padding: 32px 0 16px 0;
+  border-radius: 14px;
+  margin: 32px 0 0 0;
+  box-shadow: 0 2px 12px rgba(0,128,128,0.07);
+}
+.voucher-for-new-user-index {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0,128,128,0.08);
+  padding: 28px 32px 20px 32px;
+  border-left: 6px solid #008080;
+}
+.voucher-title-index {
+  color: #008080;
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.voucher-list-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: flex-start;
+}
+.voucher-card {
+  background: #f6fefe;
+  border: 1.5px solid #008080;
+  border-radius: 10px;
+  padding: 18px 22px 14px 22px;
+  min-width: 240px;
+  max-width: 320px;
+  flex: 1 1 260px;
+  box-shadow: 0 2px 8px rgba(0,128,128,0.06);
+  position: relative;
+  transition: box-shadow 0.2s, border 0.2s;
+}
+.voucher-card:hover {
+  box-shadow: 0 4px 16px rgba(0,128,128,0.13);
+  border-color: #006666;
+}
+.voucher-discount {
+  background: #008080;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 4px 12px;
+  border-radius: 8px;
+  display: inline-block;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+.voucher-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #008080;
+  margin-bottom: 4px;
+}
+.voucher-description {
+  font-size: 0.97rem;
+  color: #444;
+  margin-bottom: 10px;
+}
+.voucher-code-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.voucher-code {
+  font-family: 'Roboto Mono', monospace;
+  background: #e0f7f7;
+  color: #008080;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.copy-btn {
+  background: #008080;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 14px;
+  font-size: 0.97rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.copy-btn:hover, .copy-btn.copied {
+  background: #006666;
+}
+.voucher-date {
+  font-size: 0.93rem;
+  color: #666;
+  margin-top: 2px;
+}
+.loading {
+  color: #008080;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 16px 0;
+}
+@media (max-width: 991px) {
+  .voucher-for-new-user-index {
+    padding: 18px 10px 14px 10px;
+  }
+  .voucher-list-index {
+    gap: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .voucher-for-new-user-index {
+    padding: 10px 2px 8px 2px;
+  }
+  .voucher-card {
+    min-width: 90vw;
+    max-width: 98vw;
+    padding: 12px 8px 10px 12px;
+  }
+.see-all {
+  color: #008080 !important;
+  border: 2px solid #008080 !important;
+  border-radius: 8px;
+  padding: 8px 20px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+  display: inline-block;
+}
+
+.see-all:hover {
+  background-color: #008080 !important;
+  color: #ffffff !important;
+  border-color: #008080 !important;
+}
+
+}
+  </style>
+</head>
+<body class="index-page">
+  <!-- Header -->
+  <div id="header"></div>
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header').innerHTML = data;
+
+        let account = null;
+        try {
+          account = JSON.parse(sessionStorage.getItem('accountSession'));
+        } catch (e) {
+          sessionStorage.removeItem('accountSession');
+        }
+
+        const btnLogin = document.querySelector('.btn-login');
+
+        if (account && btnLogin) {
+          btnLogin.textContent = 'Đăng xuất';
+          btnLogin.href = '#';
+          btnLogin.onclick = logout;
+        }
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const menuLinks = document.querySelectorAll('#mainMenu a');
+
+        menuLinks.forEach(link => {
+          const linkPage = link.getAttribute('href');
+
+          if (linkPage === currentPage) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      });
+  </script>
+  <script>
+    function logout() {
+      // Xóa token & thông tin user
+      sessionStorage.removeItem('token');
+      sessionStorage.removeItem('accountSession');
+      alert('Bạn đã đăng xuất');
+      window.location.href = 'index.html';
+    }
+  </script>
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- Travel Hero Section -->
+    <section id="travel-hero" class="travel-hero section dark-background">
+      <div class="hero-background">
+        <img src="https://images.pexels.com/photos/2172513/pexels-photo-2172513.jpeg" alt="Travel Background">
+        <div class="hero-overlay"></div>
+      </div>
+      <!-- Tìm kiếm -->
+      <div class="container position-relative">
+        <div class="row align-items-center">
+          <div class="col-lg-7">
+            <div class="hero-text" data-aos="fade-up" data-aos-delay="100">
+              <h1 class="hero-title">Khám phá hành trình hoàn hảo của bạn</h1>
+              <p class="hero-subtitle">Hãy cùng chúng tôi trải nghiệm những chuyến đi tuyệt vời, khám phá thế giới và tận hưởng những khoảnh khắc đáng nhớ bên gia đình, bạn bè.</p>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="booking-form-wrapper" data-aos="fade-left" data-aos-delay="200">
+              <div class="booking-form">
+              <h3 class="form-title">Tìm chuyến đi phù hợp</h3>
+              <form action="search-results.html" method="get">
+                <div class="form-group mb-3">
+                  <label for="destination">Điểm đến</label>
+                  <input type="text" name="destination" id="destination" class="form-control" placeholder="Nhập điểm đến">
+                </div>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group mb-3">
+                      <label for="checkin">Ngày đi</label>
+                      <input name="checkIn" type="text" id="checkin" class="form-control" placeholder="dd/mm/yyyy" required>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group mb-3">
+                      <label for="checkout">Ngày về</label>
+                      <input name="checkOut" type="text" id="checkout" class="form-control" placeholder="dd/mm/yyyy" required>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group mb-3">
+                  <label for="tour-type">Khoảng giá</label>
+                  <select name="price" id="price" class="form-select" required>
+                    <option value="under_1m">Dưới 1 triệu</option>
+                    <option value="1_5m">1 triệu - 5 triệu</option>
+                    <option value="above_5m">Trên 5 triệu</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Tìm kiếm</button>
+              </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> <!-- Tìm kiếm -->
+
+    </section><!-- /Travel Hero Section -->
+
+    <!-- Why Us Section -->
+    <section id="why-us" class="why-us section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- About Us Content -->
+        <div class="row align-items-center mb-5">
+          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+            <div class="content">
+              <h3>“Khám phá Việt Nam, nơi hành trình bắt đầu từ trái tim.”</h3>
+              <p>Hãy để chúng tôi đồng hành cùng bạn trên mọi hành trình, mang đến trải nghiệm tuyệt vời và an toàn nhất.</p>
+              <p>Đội ngũ chuyên gia du lịch giàu kinh nghiệm, dịch vụ tận tâm và đa dạng điểm đến trên toàn quốc.</p>
+              <div class="stats-row">
+                <div class="stat-item">
+                  <span data-purecounter-start="0" data-purecounter-end="1200" data-purecounter-duration="2" class="purecounter">0</span>
+                  <div class="stat-label">Khách hàng hài lòng</div>
+                </div>
+                <div class="stat-item">
+                  <span data-purecounter-start="0" data-purecounter-end="63" data-purecounter-duration="2" class="purecounter">0</span>
+                  <div class="stat-label">Tỉnh thành</div>
+                </div>
+                <div class="stat-item">
+                  <span data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="2" class="purecounter">0</span>
+                  <div class="stat-label">Năm kinh nghiệm</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+            <div class="about-image">
+              <img src="https://images.pexels.com/photos/2161920/pexels-photo-2161920.jpeg" alt="Travel Experience" class="img-fluid rounded-4">
+              <div class="experience-badge">
+                <div class="experience-number">15+</div>
+                <div class="experience-text">Năm xuất sắc</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- End About Us Content -->
+    </section><!-- /Why Us Section -->
+
+  </div>
+    <!-- Tour đang hot -->
+    <section id="featured-tours" class="featured-tours section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2 style="color: #C30000; background-color: #FFF5F5;">Tour Đang Hot</h2>
+        <div><span>Khám phá</span> <span style="color: #C30000" class="description-title">Tour đang hot</span></div>
+      </div>
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="hot-tours-carousel-wrapper">
+          <button class="carousel-arrow left" id="hotToursPrev" style="display:none;"><i class="fa fa-chevron-left"></i></button>
+          <div class="hot-tours-carousel" id="hotToursCarousel">
+            <div class="loading">Đang tải...</div>
+          </div>
+          <button class="carousel-arrow right" id="hotToursNext"><i class="fa fa-chevron-right"></i></button>
+        </div>
+        <div class="see-all-hot-tours" id="seeAllHotTours" style="display:none; text-align:center; margin-top:20px;">
+          <a href="tours.html" class="see-all" style="color:#008080; border:2px solid #008080; border-radius:8px;
+            padding:8px 20px; text-decoration:none; font-weight:600;
+            transition:0.3s; display:inline-block;">Xem tất cả</a>
+        </div>
+      </div>
+    </section><!-- Tour đang hot -->
+<!-- Cẩm nang du lịch (Tin tức & Blog)-->
+  <section id="blog-hero" class="blog-hero section">
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="section-title">
+          <h2 style="color: #C30000; background-color: #FFF5F5;">Blog Du Lịch</h2>
+          <div><span>Đọc những</span> <span class="description-title" style="color: #C30000">bài viết mới nhất</span></div>
+        </div>
+        <div class="blog-grid">
+          <!-- Tin tức mới nhất -->
+          <div class="regular-posts" id="latestNews">
+            <div class="loading">Đang tải...</div>
+          </div><!--tin tức mới nhất -->
+        </div>
+        <div style="text-align:center; margin-top:18px;">
+          <a href="blog.html" style="color:#008080; border:2px solid #008080; border-radius:8px;
+            padding:8px 20px; text-decoration:none; font-weight:600;
+            transition:0.3s; display:inline-block;">Xem tất cả</a>
+        </div>
+      </div>
+  </section><!-- End Cẩm nang du lịch -->
+  </main>
+
+<footer id="footer" class="footer position-relative dark-background">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="d-flex align-items-center">
+            <span class="sitename">TravelGo</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Số 298 Đường Cầu Diễn, Phường Tây Tựu, Hà Nội</p>
+            <p class="mt-3"><strong>Điện thoại:</strong> <span>0243.7655.999</span></p>
+            <p><strong>Tax:</strong> <span>0123456789</span></p>
+            <p><strong>Email:</strong> <span>helpdesktravelapp@gmail.com</span></p>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Liên kết hữu ích</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="index.html">Trang chủ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="about.html">Về chúng tôi</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Dịch vụ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Điều khoản dịch vụ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Dịch vụ của chúng tôi</h4>
+          <ul>
+            <li><a href="#" class="hover:text-blue-400">Tour trong nước</a></li>
+            <li><a href="#" class="hover:text-blue-400">Tour nước ngoài</a></li>
+            <li><a href="#" class="hover:text-blue-400">Đặt vé máy bay & khách sạn</a></li>
+            <li><a href="#" class="hover:text-blue-400">Ưu đãi & khuyến mãi</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12">
+          <h4>Theo dõi chúng tôi</h4>
+          <p>Theo dõi để nhận những thông tin, mẹo và khuyến mãi hấp dẫn từ chúng tôi.</p>
+          <div class="social-links d-flex">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Bản quyền</span> <strong class="px-1 sitename">MyWebsite</strong> <span>Mọi quyền được bảo lưu</span>
+      </p>
+      <div class="credits">
+        Thiết kế bởi <a href="https://bootstrapmade.com/">Nhóm 5 - Lập trình web bằng Java</a>
+      </div>
+    </div>
+
+</footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+  <!-- JS checkin and checkout -->
+  <script>
+    const checkin = flatpickr("#checkin", {
+      dateFormat: "d/m/Y",
+      minDate: "today",
+      allowInput: false,
+      onChange: function(selectedDates, dateStr) {
+        checkout.set("minDate", dateStr);
+      }
+    });
+
+    const checkout = flatpickr("#checkout", {
+      dateFormat: "d/m/Y",
+      minDate: "today",
+      allowInput: false
+    });
+  </script>
+
+  <!-- Tours Script -->
+  <script>
+    function formatVND(amount) {
+      if (!amount) return '';
+      return Number(amount).toLocaleString('vi-VN', {style:'currency', currency:'VND'});
+    }
+    function formatDateVN(dateStr) {
+      if (!dateStr) return '';
+      const d = new Date(dateStr);
+      if (isNaN(d)) return dateStr;
+      return d.toLocaleDateString('vi-VN');
+    }
+    // Render một card tour
+    function renderHotTourCard(tour) {
+      return `
+        <div class="tour-card">
+          <div class="tour-image">
+            <img src="${tour.images && tour.images.length ? tour.images[0] : 'https://res.cloudinary.com/ddtccmifs/image/upload/v1763317686/travelgo/avatars/fqwkwbt0ph9ndvwpjfuy.jpg'}" alt="${tour.titleTour}">
+            ${tour.comparatingPrice && tour.price
+                ? `<div class="discount-badge">-${Math.round(
+                    ((tour.comparatingPrice - tour.price) / tour.comparatingPrice) * 100
+                  )}%</div>`
+                : ''
+            }
+          </div>
+          <div class="tour-content">
+            <div>
+              <div class="tour-title">${tour.titleTour}</div>
+              <div class="tour-location"><i class="fa fa-map-marker-alt"></i> ${tour.located}</div>
+              <div class="tour-date"><i class="fa fa-calendar"></i> ${formatDateVN(tour.dateTour)}</div>
+              <div class="tour-vehicle">
+                <i class="fa ${tour.vehicle === 'Máy bay' ? 'fa-plane' : 'fa-bus'}"></i>
+                ${tour.vehicle}
+              </div>
+              <div class="tour-tickets"><i class="fa fa-ticket-alt"></i> Số vé còn: ${tour.availableTickets}</div>
+            </div>
+            <div class="tour-action-row">
+              <a href="tour-details.html?id=${tour.id}" class="btn-detail">Xem chi tiết</a>
+              <div class="tour-price-group">
+                <span class="tour-price1">${formatVND(tour.price)}</span>
+                ${tour.comparatingPrice && tour.comparatingPrice > tour.price ? `<span class="tour-compare-price1">${formatVND(tour.comparatingPrice)}</span>` : ''}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    let hotToursData = [];
+    let hotToursPage = 0;
+    const HOT_TOURS_PER_PAGE = 3;
+    function renderHotToursCarousel() {
+      const carousel = document.getElementById('hotToursCarousel');
+      if (!hotToursData.length) {
+        carousel.innerHTML = '<div class="loading"></div>';
+        document.getElementById('hotToursPrev').style.display = 'none';
+        document.getElementById('hotToursNext').style.display = 'none';
+        document.getElementById('seeAllHotTours').style.display = 'none';
+        return;
+      }
+      const start = hotToursPage * HOT_TOURS_PER_PAGE;
+      const end = start + HOT_TOURS_PER_PAGE;
+      const toursToShow = hotToursData.slice(start, end);
+      carousel.innerHTML = toursToShow.map(renderHotTourCard).join('');
+
+      document.getElementById('hotToursPrev').style.display = hotToursPage > 0 ? '' : 'none';
+      document.getElementById('hotToursNext').style.display = end < hotToursData.length ? '' : 'none';
+      document.getElementById('seeAllHotTours').style.display = end >= hotToursData.length ? '' : 'none';
+    }
+    document.getElementById('hotToursPrev').onclick = function() {
+      if (hotToursPage > 0) { hotToursPage--; renderHotToursCarousel(); }
+    };
+    document.getElementById('hotToursNext').onclick = function() {
+      if ((hotToursPage + 1) * HOT_TOURS_PER_PAGE < hotToursData.length) { hotToursPage++; renderHotToursCarousel(); }
+    };
+    async function fetchHotTours() {
+      try {
+        const res = await fetch('http://localhost:8888/api/tours/hot');
+        const data = await res.json();
+        let tours = Array.isArray(data.result) ? data.result : [];
+        return tours.slice(0, 20);
+      } catch (e) {
+        return [];
+      }
+    }
+    // Init hot tours
+    async function initHotTours() {
+      hotToursData = await fetchHotTours();
+      hotToursPage = 0;
+      renderHotToursCarousel();
+    }
+    document.addEventListener('DOMContentLoaded', initHotTours);
+  </script>
+  <style>
+  /* Carousel styles for hot tours */
+  .hot-tours-carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .hot-tours-carousel {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+    min-height: 420px;
+    transition: all 0.3s;
+  }
+  .tour-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid rgb(207, 207, 207);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    margin: 0 12px;
+    flex: 0 0 calc(33.333% - 24px);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-width: 0;
+    transition: box-shadow 0.2s;
+  }
+  .tour-card .tour-image {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+  }
+  .tour-card .tour-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .tour-card .discount-badge {
+    position: absolute;
+    top: 10px; left: 10px;
+    background: #ff4d4f;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 2;
+  }
+  .tour-card .tour-content {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tour-card .tour-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+    color: #222;
+  }
+  .tour-card .tour-location {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 4px;
+  }
+  .tour-card .tour-date {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 8px;
+  }
+  .tour-card .tour-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .tour-card .tour-price1 {
+    font-size: 1.25rem;
+    color: #ff6b6b;
+    font-weight: 700;
+    order: 2;
+  }
+  .tour-action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+  }
+  .tour-price-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-bottom: 20px;
+  }
+  .tour-card .tour-compare-price1 {
+    font-size: 1rem;
+    color: #aaa;
+    text-decoration: line-through;
+    font-weight: 400;
+    margin-bottom: 0;
+    order: 1;
+  }
+  .tour-card .tour-vehicle,
+  .tour-card .tour-tickets {
+    font-size: 0.93rem;
+    color: #555;
+    margin-bottom: 4px;
+  }
+  .tour-card .tour-action {
+    margin-top: 10px;
+    text-align: right;
+  }
+  .tour-card .btn-detail {
+    background: #008080;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 16px;
+    font-size: 0.97rem;
+    font-weight: 500;
+    transition: background 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .tour-card .btn-detail:hover {
+    background: #008080;
+    color: #fff;
+  }
+  .carousel-arrow {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: background 0.2s;
+  }
+  .carousel-arrow.left { left: -28px; }
+  .carousel-arrow.right { right: -28px; }
+  .carousel-arrow:disabled { opacity: 0.4; pointer-events: none; }
+  @media (max-width: 991px) {
+    .tour-card { flex: 0 0 calc(50% - 24px); }
+  }
+  @media (max-width: 767px) {
+    .tour-card { flex: 0 0 100%; }
+    .carousel-arrow.left, .carousel-arrow.right { display: none !important; }
+  }
+  </style>
+  <script>
+    // ========== Lấy tin tức mới nhất ==========
+
+// Helper: format date yyyy-mm-dd to dd/mm/yyyy
+function formatDateNews(dateStr) {
+  if (!dateStr) return '';
+  const d = new Date(dateStr);
+  if (isNaN(d)) return dateStr;
+  return d.toLocaleDateString('vi-VN');
+}
+
+// Render 1 bài viết
+function renderNewsItem(news) {
+  return `
+    <article class="blog-item" data-aos="fade-up">
+      <img src="${news.image || 'assets/img/no-image.png'}" alt="Blog Image" class="img-fluid">
+      <div class="blog-content">
+        <div class="post-meta">
+          <span class="date">${formatDateNews(news.publishedAt)}</span>
+        </div>
+        <h3 class="post-title">
+          <a href="blog-details.html?id=${news.id}" title="${news.title}">${news.title}</a>
+        </h3>
+      </div>
+    </article>
+  `;
+}
+
+// Gọi API và render
+async function loadLatestNews() {
+  const container = document.getElementById('latestNews');
+  try {
+    const res = await fetch('http://localhost:8888/api/contents/newest');
+    const data = await res.json();
+    if (Array.isArray(data) && data.length > 0) {
+      container.innerHTML = data.map(renderNewsItem).join('');
+    } else {
+      container.innerHTML = '<div class="loading">Không có tin tức mới</div>';
+    }
+  } catch (e) {
+    container.innerHTML = '<div class="loading">Không thể tải tin tức</div>';
+  }
+}
+document.addEventListener('DOMContentLoaded', loadLatestNews);
+  </script>
+</body>
+
+</html>

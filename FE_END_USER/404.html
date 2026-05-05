@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Trang 404</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: Tour
+  * Template URL: https://bootstrapmade.com/tour-bootstrap-travel-website-template/
+  * Updated: Jul 01 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+<body class="index-page">
+  <!-- Header -->
+  <div id="header"></div>
+ <script> 
+    fetch('header.html') 
+      .then(response => response.text()) 
+      .then(data => { 
+        document.getElementById('header').innerHTML = data; 
+ 
+        // Kiểm tra trạng thái đăng nhập
+        const account = JSON.parse(sessionStorage.getItem('accountSession')); 
+        const btnLogin = document.querySelector('.btn-login');
+        
+        if (account && btnLogin) { 
+          // Thay đổi nút "Đăng nhập" thành "Đăng xuất"
+          btnLogin.textContent = 'Đăng xuất';
+          btnLogin.href = '#';
+          
+          // Xử lý sự kiện đăng xuất
+          btnLogin.addEventListener('click', async function(e) {
+            e.preventDefault();
+            
+            try {
+              // Gọi API logout
+              const response = await fetch('http://localhost:8888/api/auth/logout', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json'
+                },
+                credentials: 'include' // Nếu sử dụng cookie
+              });
+
+              const result = await response.json();
+
+              if (response.ok && result.code === 1000) {
+                // Xóa thông tin đăng nhập khỏi sessionStorage
+                sessionStorage.removeItem('accountSession');
+                
+                // Thông báo thành công
+                alert('Đăng xuất thành công!');
+                
+                // Chuyển về trang chủ
+                window.location.href = 'index.html';
+              } else {
+                // Xử lý lỗi từ API
+                alert(result.message || 'Đăng xuất thất bại!');
+              }
+            } catch (error) {
+              console.error('Lỗi khi đăng xuất:', error);
+              
+              // Vẫn xóa session và chuyển về trang chủ
+              sessionStorage.removeItem('accountSession');
+              alert('Đã xảy ra lỗi. Bạn đã được đăng xuất.');
+              window.location.href = 'index.html';
+            }
+          });
+        } 
+      }); 
+  </script>
+  <main class="main">
+    <!-- Phần Lỗi 404 -->
+    <section id="error-404" class="error-404 section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="error-wrapper">
+          <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+              <div class="error-illustration">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <div class="circle circle-1"></div>
+                <div class="circle circle-2"></div>
+                <div class="circle circle-3"></div>
+              </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+              <div class="error-content">
+                <span class="error-badge" data-aos="zoom-in" data-aos-delay="400">Lỗi</span>
+                <h1 class="error-code" data-aos="fade-up" data-aos-delay="500">404</h1>
+                <h2 class="error-title" data-aos="fade-up" data-aos-delay="600">Không tìm thấy trang</h2>
+                <p class="error-description" data-aos="fade-up" data-aos-delay="700">
+                  Trang bạn đang tìm có thể đã bị xóa, đổi tên hoặc tạm thời không khả dụng.
+                </p>
+
+                <div class="error-actions" data-aos="fade-up" data-aos-delay="800">
+                  <a href="/index.html" class="btn-home">
+                    <i class="bi bi-house-door"></i> Quay lại Trang chủ
+                  </a>
+                  <a href="#" class="btn-help">
+                    <i class="bi bi-question-circle"></i> Trung tâm hỗ trợ
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Phần Lỗi 404 -->
+
+  </main>
+
+  <footer id="footer" class="footer position-relative dark-background">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="d-flex align-items-center">
+            <span class="sitename">TravelVN</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Đại học Công nghiệp Hà Nội - HaUI</p>
+            <p>Số 298 Đường Cầu Diễn, Phường Tây Tựu, Hà Nội</p>
+            <p class="mt-3"><strong>Điện thoại:</strong> <span>0243.7655.391</span></p>
+            <p><strong>Email:</strong> <span>dhcnhn@haui.edu.vn</span></p>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Liên kết hữu ích</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Trang chủ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Về chúng tôi</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Dịch vụ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Điều khoản dịch vụ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Dịch vụ của chúng tôi</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Thiết kế web</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Phát triển web</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Quản lý sản phẩm</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Tiếp thị</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12">
+          <h4>Theo dõi chúng tôi</h4>
+          <p>Theo dõi để nhận những thông tin, mẹo và khuyến mãi hấp dẫn từ chúng tôi.</p>
+          <div class="social-links d-flex">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Bản quyền</span> <strong class="px-1 sitename">MyWebsite</strong> <span>Mọi quyền được bảo lưu</span>
+      </p>
+      <div class="credits">
+        Thiết kế bởi <a href="https://bootstrapmade.com/">Nhóm 5 - Lập trình web bằng Java</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Nút cuộn lên đầu -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Màn hình tải -->
+  <div id="preloader"></div>
+
+  <!-- File JS của thư viện -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- File JS chính -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Tour Khuyến Mãi</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    /* Reset và CSS độc lập cho sale tours */
+    .sale-tours-container {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0 -12px;
+      width: 100%;
+      height: 500px;
+    }
+
+    .sale-tour-item {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid rgb(207, 207, 207);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+      margin: 0 12px 24px 12px;
+      width: calc(33.333% - 24px);
+      flex: 0 0 calc(33.333% - 24px);
+      max-width: calc(33.333% - 24px);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: all 0.2s;
+      cursor: pointer;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .sale-tour-item:hover {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .sale-tour-img-wrapper {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      border-radius: 12px 12px 0 0;
+      flex-shrink: 0;
+    }
+
+    .sale-tour-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+      display: block;
+    }
+
+    .sale-tour-item:hover .sale-tour-img-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .sale-discount-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #ff4d4f;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .sale-tour-info {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sale-tour-heading {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #222;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      line-height: 1.4;
+    }
+
+    .sale-tour-location,
+    .sale-tour-departure,
+    .sale-tour-transport,
+    .sale-tour-seats {
+      font-size: 0.93rem;
+      color: #666;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+    }
+
+    .sale-tour-location i,
+    .sale-tour-departure i,
+    .sale-tour-transport i,
+    .sale-tour-seats i {
+      margin-right: 6px;
+      color: #008080;
+      width: 14px;
+      flex-shrink: 0;
+    }
+
+    .sale-tour-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .sale-tour-prices {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .sale-tour-price-current {
+      font-size: 1.25rem;
+      color: #ff6b6b;
+      font-weight: 700;
+      order: 2;
+    }
+
+    .sale-tour-price-old {
+      font-size: 1rem;
+      color: #aaa;
+      text-decoration: line-through;
+      font-weight: 400;
+      margin-bottom: 0;
+      order: 1;
+    }
+
+    .sale-tour-btn {
+      background: #008080;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 16px;
+      font-size: 0.97rem;
+      font-weight: 500;
+      transition: background 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .sale-tour-btn:hover {
+      background: #006666;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 991px) {
+      .sale-tour-item {
+        width: calc(50% - 24px);
+        flex: 0 0 calc(50% - 24px);
+        max-width: calc(50% - 24px);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .sale-tour-item {
+        width: calc(100% - 24px);
+        flex: 0 0 calc(100% - 24px);
+        max-width: calc(100% - 24px);
+      }
+    }
+
+    .sale-loading {
+      text-align: center;
+      padding: 60px 20px;
+      width: 100%;
+    }
+
+    .sale-loading .spinner-border {
+      width: 3rem;
+      height: 3rem;
+      color: #008080;
+    }
+
+    .sale-empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: #999;
+      width: 100%;
+    }
+
+    .sale-empty i {
+      font-size: 5rem;
+      margin-bottom: 20px;
+      color: #ddd;
+    }
+
+    .sale-empty h3 {
+      color: #666;
+      margin-bottom: 10px;
+    }
+  </style>
+
+  <!-- =======================================================
+  * Template Name: Tour
+  * Template URL: https://bootstrapmade.com/tour-bootstrap-travel-website-template/
+  * Updated: Jul 01 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="index-page">
+  <!-- Header -->
+  <div id="header"></div>
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header').innerHTML = data;
+
+        let account = null;
+        try {
+          account = JSON.parse(sessionStorage.getItem('accountSession'));
+        } catch (e) {
+          sessionStorage.removeItem('accountSession');
+        }
+
+        const btnLogin = document.querySelector('.btn-login');
+
+        if (account && btnLogin) {
+          btnLogin.textContent = 'Đăng xuất';
+          btnLogin.href = '#';
+          btnLogin.onclick = logout;
+        }
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const menuLinks = document.querySelectorAll('#mainMenu a');
+
+        menuLinks.forEach(link => {
+          const linkPage = link.getAttribute('href');
+
+          if (linkPage === currentPage) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      });
+  </script>
+  <script>
+    function logout() {
+      // Xóa token & thông tin user
+      sessionStorage.removeItem('token');
+      sessionStorage.removeItem('accountSession');
+      alert('Bạn đã đăng xuất');
+      window.location.href = 'index.html';
+    }
+  </script>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title dark-background" data-aos="fade" style="background-image: url(https://res.cloudinary.com/ddtccmifs/image/upload/v1765736517/image_omw8bt.jpg);">
+      <div class="container position-relative">
+        <h1>Tour Khuyến Mãi</h1>
+        <p>Tận hưởng những chuyến đi tuyệt vời với mức giá ưu đãi nhất – vừa tiết kiệm vừa đáng nhớ!</p>
+      </div>
+    </div>
+
+    <!-- Travel Tours Section -->
+    <section id="travel-tours" class="travel-tours section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <!-- Tour Khuyến Mãi -->
+        <div class="row" data-aos="fade-up" data-aos-delay="600">
+          <div class="col-12">
+            <h3 class="section-subtitle mb-4">Tour Đang Khuyến Mãi</h3>
+            <div class="sale-tours-container" id="saleToursList">
+              <!-- Tours will be loaded here -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer position-relative dark-background">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="d-flex align-items-center">
+            <span class="sitename">TravelGo</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Số 298 Đường Cầu Diễn, Phường Tây Tựu, Hà Nội</p>
+            <p class="mt-3"><strong>Điện thoại:</strong> <span>0243.7655.999</span></p>
+            <p><strong>Tax:</strong> <span>0123456789</span></p>
+            <p><strong>Email:</strong> <span>helpdesktravelapp@gmail.com</span></p>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Liên kết hữu ích</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Trang chủ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Về chúng tôi</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Dịch vụ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Điều khoản dịch vụ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Dịch vụ của chúng tôi</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Thiết kế web</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Phát triển web</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Quản lý sản phẩm</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Tiếp thị</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12">
+          <h4>Theo dõi chúng tôi</h4>
+          <p>Theo dõi để nhận những thông tin, mẹo và khuyến mãi hấp dẫn từ chúng tôi.</p>
+          <div class="social-links d-flex">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Bản quyền</span> <strong class="px-1 sitename">MyWebsite</strong> <span>Mọi quyền được bảo lưu</span>
+      </p>
+      <div class="credits">
+        Thiết kế bởi <a href="https://bootstrapmade.com/">Nhóm 5 - Lập trình web bằng Java</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+  <script>
+    // Hàm định dạng tiền VND
+    function formatVND(amount) {
+      if (typeof amount !== 'number') amount = Number(amount);
+      return amount.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' });
+    }
+
+    function formatDateVN(dateStr) {
+      if (!dateStr) return '';
+      const d = new Date(dateStr);
+      if (isNaN(d)) return dateStr;
+      const day = String(d.getDate()).padStart(2, '0');
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const year = d.getFullYear();
+      return `${day}/${month}/${year}`;
+    }
+
+    // Hàm render tour card
+    function renderSaleTourCard(tour) {
+      return `
+        <div class="sale-tour-item" onclick="window.location.href='tour-details.html?id=${tour.id}'">
+          <div class="sale-tour-img-wrapper">
+            <img src="${tour.images && tour.images.length ? tour.images[0] : 'assets/img/no-image.png'}" alt="${tour.titleTour}">
+            ${tour.comparatingPrice && tour.price && tour.comparatingPrice > tour.price
+                ? `<div class="sale-discount-tag">-${Math.round(
+                    ((tour.comparatingPrice - tour.price) / tour.comparatingPrice) * 100
+                  )}%</div>`
+                : ''
+            }
+          </div>
+          <div class="sale-tour-info">
+            <div>
+              <div class="sale-tour-heading">${tour.titleTour}</div>
+              <div class="sale-tour-location"><i class="fa fa-map-marker-alt"></i> ${tour.located}</div>
+              <div class="sale-tour-departure"><i class="fa fa-calendar"></i> ${formatDateVN(tour.dateTour)}</div>
+              <div class="sale-tour-transport">
+                <i class="fa ${tour.vehicle && tour.vehicle.toLowerCase().includes('máy bay') ? 'fa-plane' : 'fa-bus'}"></i>
+                ${tour.vehicle || 'Chưa xác định'}
+              </div>
+              <div class="sale-tour-seats"><i class="fa fa-ticket-alt"></i> Số vé còn: ${tour.availableTickets || 0}</div>
+            </div>
+            <div class="sale-tour-bottom">
+              <a href="tour-details.html?id=${tour.id}" class="sale-tour-btn" onclick="event.stopPropagation();">Xem chi tiết</a>
+              <div class="sale-tour-prices">
+                ${tour.comparatingPrice && tour.comparatingPrice > tour.price 
+                  ? `<span class="sale-tour-price-old">${formatVND(tour.comparatingPrice)}</span>` 
+                  : ''
+                }
+                <span class="sale-tour-price-current">${formatVND(tour.price)}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function fetchSaleTours() {
+      const container = document.getElementById('saleToursList');
+
+      try {
+        container.innerHTML = `
+          <div class="sale-loading">
+            <div class="spinner-border" role="status">
+              <span class="visually-hidden">Đang tải...</span>
+            </div>
+            <p class="mt-3">Đang tải danh sách tour khuyến mãi...</p>
+          </div>
+        `;
+
+        const response = await fetch('http://localhost:8888/api/tours/sales');
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        console.log('Sale tours data:', data);
+
+        // Kiểm tra response structure
+        let tours = [];
+        if (data.code === 1000 && data.result) {
+          tours = Array.isArray(data.result) ? data.result : [];
+        } else if (Array.isArray(data)) {
+          tours = data;
+        }
+
+        if (tours.length === 0) {
+          container.innerHTML = `
+            <div class="sale-empty">
+              <i class="bi bi-tag"></i>
+              <h3>Chưa có tour khuyến mãi</h3>
+              <p>Hiện tại chưa có tour nào đang được khuyến mãi. Vui lòng quay lại sau!</p>
+            </div>
+          `;
+          return;
+        }
+
+        // Render danh sách tour
+        const toursHtml = tours.map(tour => renderSaleTourCard(tour)).join('');
+        container.innerHTML = toursHtml;
+
+      } catch (error) {
+        console.error('Lỗi khi tải tour khuyến mãi:', error);
+        container.innerHTML = `
+          <div class="sale-empty">
+            <i class="bi bi-exclamation-triangle text-danger"></i>
+            <h3>Không thể tải dữ liệu</h3>
+            <p>Đã xảy ra lỗi khi tải danh sách tour khuyến mãi. Vui lòng thử lại sau!</p>
+          </div>
+        `;
+      }
+    }
+
+    // Load tours khi trang được tải
+    document.addEventListener('DOMContentLoaded', fetchSaleTours);
+  </script>
+
+</body>
+
+</html>

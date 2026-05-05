@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Giới thiệu - Mẫu Tour Bootstrap</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+   <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: Tour
+  * Template URL: https://bootstrapmade.com/tour-bootstrap-travel-website-template/
+  * Updated: Jul 01 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+<body class="index-page">
+  <!-- Header -->
+  <div id="header"></div>
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header').innerHTML = data;
+
+        let account = null;
+        try {
+          account = JSON.parse(sessionStorage.getItem('accountSession'));
+        } catch (e) {
+          sessionStorage.removeItem('accountSession');
+        }
+
+        const btnLogin = document.querySelector('.btn-login');
+
+        if (account && btnLogin) {
+          btnLogin.textContent = 'Đăng xuất';
+          btnLogin.href = '#';
+          btnLogin.onclick = logout;
+        }
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const menuLinks = document.querySelectorAll('#mainMenu a');
+
+        menuLinks.forEach(link => {
+          const linkPage = link.getAttribute('href');
+
+          if (linkPage === currentPage) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      });
+  </script>
+  <script>
+    function logout() {
+      // Xóa token & thông tin user
+      sessionStorage.removeItem('token');
+      sessionStorage.removeItem('accountSession');
+      alert('Bạn đã đăng xuất');
+      window.location.href = 'index.html';
+    }
+  </script>
+  <main class="main">
+    <div class="page-title dark-background" data-aos="fade" style="background-image: url(https://images.pexels.com/photos/8430102/pexels-photo-8430102.jpeg);">
+      <div class="container position-relative">
+        <h1>Giới thiệu</h1>
+        <p>Chúng tôi cam kết mang đến những trải nghiệm du lịch tuyệt vời và đáng nhớ cho mọi du khách.</p>
+      </div>
+    </div>
+
+    <section id="travel-about" class="travel-about section">
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row">
+          <div class="col-lg-8 mx-auto text-center mb-5">
+            <div class="intro-content" data-aos="fade-up" data-aos-delay="200">
+              <h2>Định Nghĩa Lại Du Lịch,<br>Từng Cuộc Phiêu Lưu Một Lần</h2>
+              <p class="lead">Sinh ra từ tình yêu khám phá và tìm tòi, chúng tôi đã dành một thập kỷ để biến những giấc mơ du lịch thành những trải nghiệm thay đổi cuộc đời cho những người yêu thích phiêu lưu trên toàn thế giới.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row align-items-center mb-5">
+          <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="300">
+            <div class="hero-image">
+              <img src="https://images.pexels.com/photos/33636547/pexels-photo-33636547.jpeg" class="img-fluid" alt="Du lịch phiêu lưu">
+              <div class="floating-stats">
+                <div class="stat-item">
+                  <span class="number">50+</span>
+                  <span class="label">Quốc gia</span>
+                </div>
+                <div class="stat-item">
+                  <span class="number">15K</span>
+                  <span class="label">Du khách hạnh phúc</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 offset-lg-1" data-aos="slide-left" data-aos-delay="400">
+            <div class="story-content">
+              <div class="story-badge">
+                <i class="bi bi-compass"></i>
+                <span>Câu chuyện của chúng tôi</span>
+              </div>
+              <h3>Nơi Đam mê Gặp Gỡ Mục đích</h3>
+              <p>Những chuyến cắm trại cuối tuần giữa những người bạn đại học đã phát triển thành một mạng lưới toàn cầu những người yêu thích du lịch, cam kết tạo ra những hành trình phi thường. Chúng tôi tin rằng du lịch không chỉ là về việc thăm những nơi mới – đó là về kết nối với các nền văn hóa, hỗ trợ cộng đồng, và khám phá những phần của chính bạn mà bạn chưa bao giờ biết tồn tại.</p>
+              <p>Mỗi cuộc thám hiểm mà chúng tôi tổ chức đều được thấm nhuần bằng sự tôn trọng đối với truyền thống địa phương và cam kết để lại những nơi tốt hơn so với khi chúng tôi đến. Đội ngũ các đại sứ văn hóa và chuyên gia phiêu lưu của chúng tôi làm việc cùng với các hướng dẫn địa phương để mang đến cho bạn những trải nghiệm xác thực mà hầu hết du khách không bao giờ thấy.</p>
+
+              <div class="mission-box">
+                <div class="mission-icon">
+                  <i class="bi bi-globe-americas"></i>
+                </div>
+                <div class="mission-text">
+                  <h4>Tầm nhìn của chúng tôi</h4>
+                  <p>"Làm cho thế giới kết nối hơn và có lòng trắc ẩn hơn, từng hành trình có ý nghĩa một lần."</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="features-grid" data-aos="fade-up" data-aos-delay="200">
+              <div class="section-header text-center mb-5">
+                <h3>Điều gì làm chúng tôi khác biệt</h3>
+                <p>Sáu trụ cột định nghĩa mỗi cuộc phiêu lưu mà chúng tôi tạo ra</p>
+              </div>
+
+              <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                  <div class="feature-card">
+                    <div class="feature-front">
+                      <div class="feature-icon">
+                        <i class="bi bi-people"></i>
+                      </div>
+                      <h4>Kết nối địa phương</h4>
+                      <p>Hợp tác trực tiếp với các cộng đồng bản địa</p>
+                    </div>
+                    <div class="feature-back">
+                      <p>Chúng tôi làm việc độc quyền với các hướng dẫn địa phương là những người kể chuyện đam mê và đại sứ văn hóa, đảm bảo những trải nghiệm xác thực trong khi hỗ trợ nền kinh tế địa phương.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                  <div class="feature-card">
+                    <div class="feature-front">
+                      <div class="feature-icon">
+                        <i class="bi bi-heart-pulse"></i>
+                      </div>
+                      <h4>An toàn trên hết</h4>
+                      <p>Các giao thức an toàn toàn diện và hỗ trợ khẩn cấp</p>
+                    </div>
+                    <div class="feature-back">
+                      <p>Từ các buổi họp báo an toàn trước chuyến đi đến các đội ứng phó khẩn cấp 24/7, sức khỏe của bạn là ưu tiên hàng đầu của chúng tôi trong mỗi cuộc phiêu lưu.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                  <div class="feature-card">
+                    <div class="feature-front">
+                      <div class="feature-icon">
+                        <i class="bi bi-recycle"></i>
+                      </div>
+                      <h4>Ý thức về carbon</h4>
+                      <p>Bù đắp 150% lượng khí thải du lịch</p>
+                    </div>
+                    <div class="feature-back">
+                      <p>Thông qua các dự án trồng cây và đầu tư năng lượng tái tạo, chúng tôi đảm bảo mỗi chuyến đi góp phần tích cực vào phục hồi môi trường.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                  <div class="feature-card">
+                    <div class="feature-front">
+                      <div class="feature-icon">
+                        <i class="bi bi-sliders"></i>
+                      </div>
+                      <h4>Lịch trình tùy chỉnh</h4>
+                      <p>Những cuộc phiêu lưu được thiết kế theo sở thích của bạn</p>
+                    </div>
+                    <div class="feature-back">
+                      <p>Không có tour theo khuôn mẫu ở đây. Mỗi lịch trình được tùy chỉnh dựa trên phong cách du lịch, mức độ thể chất và sở thích cá nhân của bạn.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                  <div class="feature-card">
+                    <div class="feature-front">
+                      <div class="feature-icon">
+                        <i class="bi bi-shield-check"></i>
+                      </div>
+                      <h4>Chính sách linh hoạt</h4>
+                      <p>Cuộc sống xảy ra, chúng tôi hiểu</p>
+                    </div>
+                    <div class="feature-back">
+                      <p>Hủy miễn phí lên đến 30 ngày trước khi khởi hành, thay đổi ngày dễ dàng và các tùy chọn bảo hiểm du lịch toàn diện mang lại cho bạn sự yên tâm.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                  <div class="feature-card">
+                    <div class="feature-front">
+                      <div class="feature-icon">
+                        <i class="bi bi-star"></i>
+                      </div>
+                      <h4>Kỷ niệm suốt đời</h4>
+                      <p>Những trải nghiệm thay đổi quan điểm</p>
+                    </div>
+                    <div class="feature-back">
+                      <p>Những du khách của chúng tôi thường nói rằng hành trình với chúng tôi đã thay đổi cách nhìn của họ về cuộc sống. Chúng tôi tạo ra những khoảnh khắc trở thành những kỷ niệm quý giá trong nhiều năm.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-5">
+          <div class="col-lg-12">
+            <div class="cta-banner" data-aos="zoom-in" data-aos-delay="300">
+              <div class="cta-overlay">
+                <div class="cta-content">
+                  <h3>Cuộc phiêu lưu tiếp theo của bạn đang chờ</h3>
+                  <p>Tham gia hàng ngàn du khách đã khám phá sự khác biệt mà du lịch xác thực và có trách nhiệm mang lại.</p>
+                  <div class="cta-buttons">
+                    <a href="tours.html" class="btn btn-primary me-3">Khám phá điểm đến</a>
+                    <a href="contact.html" class="btn btn-outline">Trò chuyện với chuyên gia</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer position-relative dark-background">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="d-flex align-items-center">
+            <span class="sitename">TravelGo</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Số 298 Đường Cầu Diễn, Phường Tây Tựu, Hà Nội</p>
+            <p class="mt-3"><strong>Điện thoại:</strong> <span>0243.7655.999</span></p>
+            <p><strong>Tax:</strong> <span>0123456789</span></p>
+            <p><strong>Email:</strong> <span>helpdesktravelapp@gmail.com</span></p>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Liên kết hữu ích</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Trang chủ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Về chúng tôi</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Dịch vụ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Điều khoản dịch vụ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Dịch vụ của chúng tôi</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Thiết kế web</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Phát triển web</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Quản lý sản phẩm</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Tiếp thị</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12">
+          <h4>Theo dõi chúng tôi</h4>
+          <p>Theo dõi để nhận những thông tin, mẹo và khuyến mãi hấp dẫn từ chúng tôi.</p>
+          <div class="social-links d-flex">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Bản quyền</span> <strong class="px-1 sitename">MyWebsite</strong> <span>Mọi quyền được bảo lưu</span>
+      </p>
+      <div class="credits">
+        Thiết kế bởi <a href="https://bootstrapmade.com/">Nhóm 5 - Lập trình web bằng Java</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Nút cuộn lên đầu -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Màn hình tải -->
+  <div id="preloader"></div>
+
+  <!-- File JS của thư viện -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- File JS chính -->
+  <script src="assets/js/main.js"></script>
+
+  <!-- Thêm script xử lý scroll effect cho header -->
+  <script>
+    window.addEventListener('scroll', function() {
+      const header = document.getElementById('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+  </script>
+
+</body>
+
+</html>

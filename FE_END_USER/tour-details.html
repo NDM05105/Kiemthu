@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Chi tiết Điểm đến - Mẫu Website Du lịch Bootstrap</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    crossorigin="anonymous">
+
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: Tour
+  * Template URL: https://bootstrapmade.com/tour-bootstrap-travel-website-template/
+  * Updated: Jul 01 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="index-page">
+  <!-- Header -->
+  <div id="header"></div>
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header').innerHTML = data;
+
+        let account = null;
+        try {
+          account = JSON.parse(sessionStorage.getItem('accountSession'));
+        } catch (e) {
+          sessionStorage.removeItem('accountSession');
+        }
+
+        const btnLogin = document.querySelector('.btn-login');
+
+        if (account && btnLogin) {
+          btnLogin.textContent = 'Đăng xuất';
+          btnLogin.href = '#';
+          btnLogin.onclick = logout;
+        }
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const menuLinks = document.querySelectorAll('#mainMenu a');
+
+        menuLinks.forEach(link => {
+          const linkPage = link.getAttribute('href');
+
+          if (linkPage === currentPage) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      });
+  </script>
+  <script>
+    function logout() {
+      // Xóa token & thông tin user
+      sessionStorage.removeItem('token');
+      sessionStorage.removeItem('accountSession');
+      alert('Bạn đã đăng xuất');
+      window.location.href = 'index.html';
+    }
+  </script>
+  <main>
+    <div class="tour-detail-container">
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">
+        <a href="index.html">Trang chủ</a> /
+        <a href="tours.html">Tour</a> /
+        <span id="breadcrumbTitle">Chi tiết tour</span>
+      </div>
+
+      <div class="tour-detail-wrapper">
+        <!-- Left Content -->
+        <div class="tour-main-content">
+          <!-- Image Gallery -->
+          <div class="image-gallery">
+            <div class="main-image">
+              <img id="mainImage" src="" alt="Tour Image">
+              <div class="discount-badge" id="discountBadge" style="display: none;">Giảm 10%</div>
+            </div>
+            <div class="thumbnail-images" id="thumbnailGallery">
+              <!-- Thumbnails will be loaded here -->
+            </div>
+          </div>
+
+          <!-- Tour Header -->
+          <div class="tour-header">
+            <h1 class="tour-title" id="tourTitle">Tour Phú Quốc 3N2Đ - Khám phá đảo ngọc</h1>
+            <div class="tour-meta">
+              <div class="meta-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span id="tourLocation">Phú Quốc, Kiên Giang</span>
+              </div>
+              <div class="meta-item">
+                <i class="fa-solid fa-calendar"></i>
+                <span id="tourDate">Khởi hành: </span>
+              </div>
+              <div class="meta-item">
+                <i class="fa-solid fa-clock"></i>
+                <span id="tourDuration">3 ngày 2 đêm</span>
+              </div>
+              <div class="meta-item">
+                <i id="iconTourVehicle" class="fa-solid"></i>
+                <span id="tourVehicle"></span>
+              </div>
+            </div>
+            <div class="tour-tags">
+              <span class="tag">Du lịch biển</span>
+              <span class="tag">Tour hot</span>
+            </div>
+          </div>
+
+          <!-- Tour Details -->
+          <div class="tour-details">
+            <div class="detail-section">
+              <h3><i class="fa-solid fa-circle-info"></i> Thông tin chung</h3>
+              <div class="info-grid">
+                <div class="info-card">
+                  <div class="info-card-title">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    Ngày khởi hành
+                  </div>
+                  <div class="info-card-value" id="infoStartDate">15/11/2025</div>
+                </div>
+                <div class="info-card">
+                  <div class="info-card-title">
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                    Ngày kết thúc
+                  </div>
+                  <div class="info-card-value" id="infoEndDate">18/11/2025</div>
+                </div>
+                <div class="info-card">
+                  <div class="info-card-title">
+                    <i id="iconInforTourVehicle" class="fa-solid"></i>
+                    Phương tiện
+                  </div>
+                  <div class="info-card-value" id="infoVehicle">Máy bay Vietnam Airlines</div>
+                </div>
+                <div class="info-card">
+                  <div class="info-card-title">
+                    <i class="fa-solid fa-users"></i>
+                    Số chỗ
+                  </div>
+                  <div class="info-card-value" id="infoSeats">Tổng: </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <h3><i class="fa-solid fa-file-lines"></i> Mô tả chi tiết</h3>
+              <p id="tourDescription">
+                Phú Quốc - Đảo ngọc của Việt Nam với những bãi biển tuyệt đẹp, nước biển trong xanh và cát trắng mịn
+                màng.
+                Tour 3 ngày 2 đêm sẽ đưa bạn khám phá những điểm đến nổi tiếng như Vinpearl Safari, Vinpearl Land,
+                tham quan làng chài, thưởng thức hải sản tươi sống và trải nghiệm những hoạt động thể thao biển hấp dẫn.
+                Đặc biệt, bạn sẽ được ngắm hoàng hôn tuyệt đẹp trên biển và khám phá cuộc sống đêm sôi động tại chợ đêm
+                Phú Quốc.
+              </p>
+            </div>
+
+            <div class="detail-section">
+              <h3><i class="fa-solid fa-user-tie"></i> Hướng dẫn viên</h3>
+              <div class="guide-info">
+                <img class="guide-avatar" src="" alt="Guide" id="guideAvatar">
+                <div class="guide-details">
+                  <h4 id="guideName" style="color: aliceblue;">Đang tải...</h4>
+                  <p id="guidePhoneNumber" style="color: aliceblue;"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar - Booking -->
+        <div class="booking-sidebar">
+          <div class="booking-card">
+            <!-- Price Section -->
+            <div class="price-section">
+              <div class="price-label">Giá mỗi vé</div>
+              <div class="price-original" id="priceOriginal" style="color: aliceblue; display: none;">5.500.000đ</div>
+              <div class="price-current" id="priceCurrent">4.950.000đ</div>
+            </div>
+
+            <!-- Tickets Available -->
+            <div class="tickets-available" id="ticketsAlert">
+            </div>
+
+            <!-- Booking Info -->
+            <div class="booking-info">
+              <!-- <div class="booking-info-item">
+                <span class="booking-info-label">Mã tour</span>
+                <span class="booking-info-value" id="tourCode">PQ-001</span>
+              </div> -->
+              <div class="booking-info-item">
+                <span class="booking-info-label">Thời gian</span>
+                <span class="booking-info-value" id="bookingDuration">3 ngày 2 đêm</span>
+              </div>
+              <div class="booking-info-item">
+                <span class="booking-info-label">Khởi hành</span>
+                <span class="booking-info-value" id="bookingDate">15/11/2025</span>
+              </div>
+              <div class="booking-info-item">
+                <span class="booking-info-label">Phương tiện</span>
+                <span class="booking-info-value" id="bookingVehicle">Máy bay</span>
+              </div>
+            </div>
+
+            <!-- Quantity Selector -->
+            <div class="quantity-selector">
+              <div class="quantity-label">Số lượng người</div>
+              <div class="quantity-control">
+                <button id="decreaseBtn" class="quantity-btn">-</button>
+                <input type="number" class="quantity-input" id="quantityInput" value="1" min="1" max="12" readonly>
+                <button id="increaseBtn" class="quantity-btn">+</button>
+              </div>
+            </div>
+
+            <!-- Total Price -->
+            <div class="total-price">
+              <span class="total-label">Tổng tiền:</span>
+              <span class="total-amount" id="totalAmount">4.950.000đ</span>
+            </div>
+
+            <!-- Booking Buttons -->
+            <button class="btn-book" id="bookTour">
+              <i class="fa-solid fa-ticket"></i> Đặt tour ngay
+            </button>
+            <button class="btn-favorite" id="btnFavorite" onclick="addToFavorite()">
+              <i class="fa-regular fa-heart"></i> Thêm vào yêu thích
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    let tourData = null;
+    let currentQuantity = 1;
+    let currentPrice = 0;
+
+    const params = new URLSearchParams(window.location.search);
+    const tourId = params.get('id');
+
+    // Helper function để gọi API có authentication
+    async function authFetch(url, options = {}) {
+      const account = JSON.parse(sessionStorage.getItem('accountSession'));
+
+      if (!account?.token) {
+        alert('Vui lòng đăng nhập để thực hiện chức năng này!');
+        window.location.href = 'login-register.html';
+        throw new Error('No token');
+      }
+
+      const headers = {
+        ...(options.headers || {}),
+        'Authorization': `Bearer ${account.token}`
+      };
+
+      if (!(options.body instanceof FormData)) {
+        headers['Content-Type'] = 'application/json';
+      }
+
+      const response = await fetch(url, {
+        ...options,
+        headers
+      });
+
+      if (response.status === 401 || response.status === 403) {
+        sessionStorage.removeItem('accountSession');
+        alert('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại!');
+        window.location.href = 'login-register.html';
+        throw new Error('Unauthorized');
+      }
+
+      return response;
+    }
+
+    //lấy tour và render UI
+    async function getTour() {
+      // history.pushState(null, '', `tour-details/${tourId}`);
+
+      try {
+        const response = await fetch(`http://localhost:8888/api/items/${tourId}`);
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+        const data = await response.json();
+        if (data.code == 1000) {
+          tourData = data.result;
+          renderTour(tourData);
+        } else {
+          window.location.href = '404.html'
+        }
+      } catch (err) {
+        console.error('Lỗi khi fetch tour:', err);
+      }
+    }
+
+    function renderTour(tour) {
+      // chuẩn hoá tên biến trong object nếu API khác tên trường, chỉnh ở đây
+      // (giữ nguyên theo code của bạn: dateTour, dateEndTour, titleTour, v.v)
+      const dateFormat = formatDate(tour.dateTour);
+      const dateEndFormat = formatDate(tour.dateEndTour);
+      const duration = calculateDays(tour.dateTour, tour.dateEndTour);
+
+      // Tính giá sau khuyến mãi (giả sử discount = 10 nghĩa là 10%)
+      currentPrice = tour.price;
+
+      // Làm sạch mô tả
+      let plainDescription = new DOMParser()
+        .parseFromString(tour.description || '', 'text/html')
+        .body.textContent || '';
+
+      // Update UI
+      document.getElementById('tourTitle').textContent = tour.titleTour || '';
+      document.getElementById('tourLocation').textContent = tour.located || '';
+      document.getElementById('tourDate').textContent = `Khởi hành: ${dateFormat}`;
+      document.getElementById('tourDuration').textContent = duration;
+      document.getElementById('tourDescription').textContent = plainDescription || '';
+
+      document.getElementById('infoStartDate').textContent = dateFormat;
+      document.getElementById('infoEndDate').textContent = dateEndFormat;
+      document.getElementById('infoVehicle').textContent = tour.vehicle || '';
+      document.getElementById('infoSeats').textContent = `Tổng: ${tour.total || 0}  |  Còn: ${tour.availableTickets}`;
+
+      if (Number(tour.availableTickets) < Number(tour.total))
+        document.getElementById('ticketsAlert').textContent = `⚠️ Chỉ còn ${tour.availableTickets} vé. Đặt ngay!`;
+      else
+        document.getElementById('ticketsAlert').style.display = 'none'
+      //update bọoking card
+      document.getElementById('bookingDuration').textContent = duration;
+      document.getElementById('bookingDate').textContent = dateFormat;
+      document.getElementById('bookingVehicle').textContent = tour.vehicle;
+
+      //Hiển thị ảnh
+      renderImages(tour.images);
+
+      // Giá hiển thị
+      document.getElementById('priceCurrent').textContent = formatCurrency(currentPrice);
+      if (tour.discount && tour.discount > 0) {
+        const badge = document.getElementById('discountBadge');
+        badge.textContent = `Giảm ${100 - Math.round((tour.price * 100) / tour.comparatingPrice)}%`;
+        badge.style.display = 'block';
+        //show comparating price neu cần
+        const priceOriginal = document.getElementById('priceOriginal');
+        if (tour.comparatingPrice > tour.price) {
+          priceOriginal.textContent = formatCurrency(tour.comparatingPrice);
+          priceOriginal.style.display = 'block';
+        }
+      }
+
+      // --- Quantity logic (chỉ khởi tạo sau khi tour đã có) ---
+      const decreaseBtn = document.getElementById('decreaseBtn');
+      const increaseBtn = document.getElementById('increaseBtn');
+      const quantityInput = document.getElementById('quantityInput'); // là <input>
+      const totalAmountDisplay = document.getElementById('totalAmount');
+
+      // đảm bảo max = tổng chỗ
+      const maxTickets = Number(tour.availableTickets) || 1;
+      quantityInput.max = maxTickets;
+
+      // khởi tạo quantity (nếu muốn lấy từ input hiện có)
+      currentQuantity = Math.max(1, Math.min(parseInt(quantityInput.value) || 1, maxTickets));
+      quantityInput.value = currentQuantity;
+
+      function updateTotal() {
+        const total = currentPrice * currentQuantity;
+        totalAmountDisplay.textContent = formatCurrency(total);
+      }
+
+      // Remove previous listeners (an toàn nếu renderTour được gọi nhiều lần)
+      // Cách đơn giản: clone node để bỏ listener cũ
+      const incClone = increaseBtn.cloneNode(true);
+      increaseBtn.parentNode.replaceChild(incClone, increaseBtn);
+
+      const decClone = decreaseBtn.cloneNode(true);
+      decreaseBtn.parentNode.replaceChild(decClone, decreaseBtn);
+
+      // Lấy lại sau khi thay node
+      const incBtn = document.getElementById('increaseBtn');
+      const decBtn = document.getElementById('decreaseBtn');
+
+      incBtn.addEventListener('click', () => {
+        if (currentQuantity < maxTickets) {
+          currentQuantity++;
+          quantityInput.value = currentQuantity;
+          updateTotal();
+        }
+      });
+
+      decBtn.addEventListener('click', () => {
+        if (currentQuantity > 1) {
+          currentQuantity--;
+          quantityInput.value = currentQuantity;
+          updateTotal();
+        }
+      });
+
+      // Nếu người thay đổi input bằng tay (input readonly trong HTML của bạn, nhưng vẫn handle nếu được mở)
+      quantityInput.addEventListener('change', () => {
+        let v = parseInt(quantityInput.value) || 1;
+        if (v < 1) v = 1;
+        if (v > maxTickets) v = maxTickets;
+        currentQuantity = v;
+        quantityInput.value = currentQuantity;
+        updateTotal();
+      });
+
+      // ban đầu update tổng
+      updateTotal();
+
+      renderGuide(tour.employee, tour.employeeImageURL);
+
+      //nút đặt tour
+      const bookBtn = document.getElementById("bookTour");
+      bookBtn.addEventListener('click', () => {
+        // const account = JSON.parse(sessionStorage.getItem('accountSession'));
+        // if (!account) {
+        //   alert("Vui lòng đăng nhập trước khi đặt tour")
+        //   window.location.href = "login-register.html"
+        //   return;
+        // }
+        const bookingData = {
+          tourId: tourId,
+          tourTitle: tour.titleTour,
+          dateTour: dateFormat,
+          duration: dateEndFormat,
+          imageURL: document.getElementById('mainImage').src,
+          price: tour.price,
+          ticketAmount: quantityInput.value,
+          totalPrice: (Number(quantityInput.value) * Number(tour.price))
+        };
+        sessionStorage.setItem('bookingData', JSON.stringify(bookingData));
+        window.location.href = 'booking.html'
+      })
+
+    }
+
+    //render guide
+    function renderGuide(employee, imageURL) {
+      const avatar = document.getElementById('guideAvatar');
+      const name = document.getElementById('guideName');
+      const guidePhoneNumber = document.getElementById('guidePhoneNumber');
+
+      if (!employee) {
+        name.textContent = 'Chưa có hướng dẫn viên';
+        guidePhoneNumber.textContent = 'Thông tin sẽ được cập nhật';
+        avatar.src = 'https://res.cloudinary.com/ddtccmifs/image/upload/v1762243259/avt_default_qexqif.jpg';
+        return;
+      }
+
+      // Tên HDV
+      name.textContent = employee.fullName || 'Không rõ';
+
+      // Avatar: dùng ID để tạo ảnh ngẫu nhiên nhưng ổn định
+      avatar.src = imageURL;
+      avatar.alt = `HDV ${employee.fullName}`;
+
+      // Số điện thoại
+      guidePhoneNumber.textContent = `Số điện thoại: ${employee.phoneNumber}`;
+    }
+
+    //render images
+    function renderImages(images) {
+      const mainImg = document.getElementById('mainImage');
+      const thumbContainer = document.getElementById('thumbnailGallery');
+
+      // Xóa nội dung cũ
+      thumbContainer.innerHTML = '';
+
+      if (!images || images.length === 0) {
+        mainImg.src = 'https://res.cloudinary.com/ddtccmifs/image/upload/v1763317686/travelgo/avatars/fqwkwbt0ph9ndvwpjfuy.jpg';
+        mainImg.alt = 'No tour image';
+        return;
+      }
+
+      // Ảnh chính = ảnh đầu tiên
+      mainImg.src = images[0];
+      mainImg.alt = 'Tour main image';
+
+      // Tạo thumbnail cho từng ảnh
+      images.forEach((url, index) => {
+        const thumb = document.createElement('img');
+        thumb.src = url;
+        thumb.alt = `Tour thumbnail ${index + 1}`;
+        thumb.className = 'thumbnail-img';
+
+        // Khi click thumbnail → đổi ảnh chính
+        thumb.onclick = () => {
+          mainImg.src = url;
+          // Highlight thumbnail đang chọn (tùy chọn)
+          document.querySelectorAll('.thumbnail-img').forEach(t => t.classList.remove('active'));
+          thumb.classList.add('active');
+        };
+
+        // Ảnh đầu tiên được highlight
+        if (index === 0) {
+          thumb.classList.add('active');
+        }
+
+        thumbContainer.appendChild(thumb);
+      });
+    }
+
+    function formatCurrency(num) {
+      return (Number(num) || 0).toLocaleString('vi-VN') + 'đ';
+    }
+
+    function formatDate(dateString) {
+      if (!dateString) return '';
+      const date = new Date(dateString);
+      return date.toLocaleDateString('vi-VN');
+    }
+
+    function calculateDays(startDate, endDate) {
+      if (!startDate || !endDate) return '';
+      const start = new Date(startDate);
+      const end = new Date(endDate);
+      const diffTime = Math.abs(end - start);
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      return `${diffDays + 1} ngày ${diffDays} đêm`;
+    }
+
+    // gọi fetch khi window load
+    window.addEventListener("load", () => getTour());
+
+    // Sửa lại function addToFavorite với JWT token
+    async function addToFavorite() {
+      const account = JSON.parse(sessionStorage.getItem('accountSession'));
+      
+      if (!account || !account.accountId) {
+        alert("Vui lòng đăng nhập trước khi thêm vào yêu thích");
+        window.location.href = "login-register.html";
+        return;
+      }
+
+      if (!tourId) {
+        alert("Không tìm thấy thông tin tour!");
+        return;
+      }
+
+      try {
+        // Gọi API với authFetch (có JWT token)
+        const response = await authFetch(
+          `http://localhost:8888/api/carts/item/${tourId}/account/${account.accountId}`,
+          {
+            method: 'POST'
+          }
+        );
+
+        if (!response.ok) {
+          const errorText = await response.text().catch(() => 'Lỗi không xác định');
+          throw new Error(errorText);
+        }
+
+        const data = await response.text();
+        
+        // Hiển thị toast thông báo thành công
+        const toastElement = document.getElementById('favoriteToast');
+        const toastBody = document.querySelector("#favoriteToast .toast-body");
+        
+        if (toastBody) {
+          toastBody.innerHTML = data || 'Đã thêm vào yêu thích!';
+        }
+
+        if (toastElement) {
+          const toast = new bootstrap.Toast(toastElement, {
+            autohide: true,
+            delay: 2000
+          });
+          toast.show();
+        }
+
+        // Có thể cập nhật UI nút yêu thích
+        const favoriteBtn = document.getElementById('btnFavorite');
+        if (favoriteBtn) {
+          favoriteBtn.innerHTML = '<i class="fa-solid fa-heart"></i> Đã thêm vào yêu thích';
+          favoriteBtn.classList.add('active');
+          favoriteBtn.disabled = true;
+        }
+
+      } catch (error) {
+        console.error('Lỗi khi thêm vào yêu thích:', error);
+        if (error.message !== 'Unauthorized' && error.message !== 'No token') {
+          alert(`Không thể thêm vào yêu thích: ${error.message}`);
+        }
+      }
+    }
+
+    window.addToFavorite = addToFavorite;
+  </script>
+
+
+
+  <footer id="footer" class="footer position-relative dark-background">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="d-flex align-items-center">
+            <span class="sitename">TravelGo</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Số 298 Đường Cầu Diễn, Phường Tây Tựu, Hà Nội</p>
+            <p class="mt-3"><strong>Điện thoại:</strong> <span>0243.7655.999</span></p>
+            <p><strong>Tax:</strong> <span>0123456789</span></p>
+            <p><strong>Email:</strong> <span>helpdesktravelapp@gmail.com</span></p>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Liên kết hữu ích</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Trang chủ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Về chúng tôi</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Dịch vụ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Điều khoản dịch vụ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Dịch vụ của chúng tôi</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Thiết kế web</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Phát triển web</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Quản lý sản phẩm</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Tiếp thị</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12">
+          <h4>Theo dõi chúng tôi</h4>
+          <p>Theo dõi để nhận những thông tin, mẹo và khuyến mãi hấp dẫn từ chúng tôi.</p>
+          <div class="social-links d-flex">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Bản quyền</span> <strong class="px-1 sitename">MyWebsite</strong> <span>Mọi quyền được bảo lưu</span>
+      </p>
+      <div class="credits">
+        Thiết kế bởi <a href="https://bootstrapmade.com/">Nhóm 5 - Lập trình web bằng Java</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+    <div id="favoriteToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header bg-success text-white">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        <strong class="me-auto">Thành công</strong>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">
+        ...
+      </div>
+    </div>
+  </div>
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>

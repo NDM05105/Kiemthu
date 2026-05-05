@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Blog - Tin tức</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: Tour
+  * Template URL: https://bootstrapmade.com/tour-bootstrap-travel-website-template/
+  * Updated: Jul 01 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+<style>
+.pagination-2 ul {
+  display: flex;
+  list-style: none;
+  padding-left: 0;
+  gap: 8px;
+  margin: 0;
+  justify-content: center;
+}
+.pagination-2 ul li {
+  display: inline-block;
+}
+.pagination-2 ul li a {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: #fff;
+  color: #008080;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: 2px solid #e0e0e0;
+  min-width: 45px;
+  text-align: center;
+}
+.pagination-2 ul li a:hover {
+  border-color: #008080;
+  background: #f0fffe;
+  color: #008080;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 128, 128, 0.15);
+}
+.pagination-2 ul li a.active {
+  background: #008080;
+  border-color: #008080;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 128, 128, 0.3);
+}
+.pagination-2 ul li.disabled a {
+  background: #f5f5f5;
+  border-color: #e0e0e0;
+  color: #999;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.pagination-2 ul li.disabled a:hover {
+  transform: none;
+  box-shadow: none;
+}
+</style>
+</head>
+<body class="index-page">
+  <!-- Header -->
+  <div id="header"></div>
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header').innerHTML = data;
+
+        let account = null;
+        try {
+          account = JSON.parse(sessionStorage.getItem('accountSession'));
+        } catch (e) {
+          sessionStorage.removeItem('accountSession');
+        }
+
+        const btnLogin = document.querySelector('.btn-login');
+
+        if (account && btnLogin) {
+          btnLogin.textContent = 'Đăng xuất';
+          btnLogin.href = '#';
+          btnLogin.onclick = logout;
+        }
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const menuLinks = document.querySelectorAll('#mainMenu a');
+
+        menuLinks.forEach(link => {
+          const linkPage = link.getAttribute('href');
+
+          if (linkPage === currentPage) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      });
+  </script>
+  <script>
+    function logout() {
+      // Xóa token & thông tin user
+      sessionStorage.removeItem('token');
+      sessionStorage.removeItem('accountSession');
+      alert('Bạn đã đăng xuất');
+      window.location.href = 'index.html';
+    }
+  </script>
+<main class="main">
+    <!-- Page Title -->
+    <!-- <div class="page-title dark-background" data-aos="fade" style="background-image: url(https://res.cloudinary.com/ddtccmifs/image/upload/v1766232535/20230420_7EZ6al08_orf3ox.png);">
+      <div class="container position-relative">
+        <h1>Blog Du Lịch</h1>
+        <p>Khám phá những điểm đến hấp dẫn và trang bị kỹ năng cần thiết cho mọi hành trình.</p>
+      </div>
+    </div> -->
+    <!-- End Page Title -->
+    <!-- Blog Hero Section -->
+    <section id="blog-hero" class="blog-hero section">
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="blog-grid">
+          <!-- Main Featured Post -->
+          <article id="main-featured-post" class="blog-item main-feature" data-aos="fade-up">
+            <!-- Nội dung sẽ được render bằng JS -->
+          </article>
+          <!-- End Main Featured Post -->
+          <!-- Secondary Featured Posts -->
+          <div id="secondary-features" class="secondary-features">
+            <!-- Nội dung sẽ được render bằng JS -->
+          </div>
+          <!-- End Secondary Features -->
+        </div>
+      </div>
+    </section>
+    <!-- /Blog Hero Section -->
+
+    <!-- Blog Posts Section -->
+    <section id="blog-posts" class="blog-posts section">
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div id="blog-posts-list" class="row gy-4">
+          <!-- Nội dung sẽ được render bằng JS -->
+        </div>
+      </div>
+    </section>
+    <!-- /Blog Posts Section -->
+
+    <!-- Pagination 2 Section -->
+    <section id="pagination-2" class="pagination-2 section">
+      <div class="container">
+        <div class="d-flex justify-content-center">
+          <ul id="pagination-controls">
+            <!-- Pagination will be rendered here -->
+          </ul>
+        </div>
+      </div>
+    </section><!-- /Pagination 2 Section -->
+
+  </main>
+
+  <footer id="footer" class="footer position-relative dark-background">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="d-flex align-items-center">
+            <span class="sitename">TravelGo</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Số 298 Đường Cầu Diễn, Phường Tây Tựu, Hà Nội</p>
+            <p class="mt-3"><strong>Điện thoại:</strong> <span>0243.7655.999</span></p>
+            <p><strong>Tax:</strong> <span>0123456789</span></p>
+            <p><strong>Email:</strong> <span>helpdesktravelapp@gmail.com</span></p>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Liên kết hữu ích</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Trang chủ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Về chúng tôi</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Dịch vụ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Điều khoản dịch vụ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Dịch vụ của chúng tôi</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Thiết kế web</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Phát triển web</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Quản lý sản phẩm</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Tiếp thị</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12">
+          <h4>Theo dõi chúng tôi</h4>
+          <p>Theo dõi để nhận những thông tin, mẹo và khuyến mãi hấp dẫn từ chúng tôi.</p>
+          <div class="social-links d-flex">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Bản quyền</span> <strong class="px-1 sitename">MyWebsite</strong> <span>Mọi quyền được bảo lưu</span>
+      </p>
+      <div class="credits">
+        Thiết kế bởi <a href="https://bootstrapmade.com/">Nhóm 5 - Lập trình web bằng Java</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+  <script>
+  fetch('http://localhost:8888/api/contents')
+    .then(res => res.json())
+    .then(data => {
+      if (!Array.isArray(data) || data.length === 0) return;
+
+      // Sắp xếp giảm dần theo ngày xuất bản (nếu cần)
+      data.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+
+      // Main Featured Post
+      const main = data[0];
+      if (main) {
+        document.getElementById('main-featured-post').innerHTML = `
+          <img src="${main.image}" alt="Blog Image" class="img-fluid">
+          <div class="blog-content">
+            <div class="post-meta">
+              <span class="date">${main.publishedAt ? new Date(main.publishedAt).toLocaleDateString('vi-VN') : ''}</span>
+            </div>
+            <h2 class="post-title">
+              <a href="blog-details.html?id=${main.id}" title="${main.title}">${main.title}</a>
+            </h2>
+          </div>
+        `;
+      }
+
+      // Secondary Featured Posts
+      const secondary = data.slice(1, 3);
+      document.getElementById('secondary-features').innerHTML = secondary.map((item, idx) => `
+        <article class="blog-item" data-aos="fade-up" data-aos-delay="${100 * (idx + 1)}">
+          <img src="${item.image}" alt="Blog Image" class="img-fluid">
+          <div class="blog-content">
+            <div class="post-meta">
+              <span class="date">${item.publishedAt ? new Date(item.publishedAt).toLocaleDateString('vi-VN') : ''}</span>
+              <span class="category">${item.employeeName || ''}</span>
+            </div>
+            <h3 class="post-title">
+              <a href="blog-details.html?id=${item.id}" title="${item.title}">${item.title}</a>
+            </h3>
+          </div>
+        </article>
+      `).join('');
+
+      // Blog Posts Section
+      const posts = data.slice(3);
+      document.getElementById('blog-posts-list').innerHTML = posts.map(item => `
+        <div class="col-lg-4">
+          <article>
+            <div class="post-img">
+              <img src="${item.image}" alt="" class="img-fluid">
+            </div>
+            <h2 class="title">
+              <a href="blog-details.html?id=${item.id}">${item.title}</a>
+            </h2>
+            <div class="d-flex align-items-center">
+              <img src="${item.employeeAvatar || 'assets/img/person/person-f-12.webp'}" alt="" class="img-fluid post-author-img flex-shrink-0">
+              <div class="post-meta">
+                <p class="post-author">${item.employeeName || ''}</p>
+                <p class="post-date">
+                  <time datetime="${item.publishedAt || ''}">${item.publishedAt ? new Date(item.publishedAt).toLocaleDateString('vi-VN') : ''}</time>
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      `).join('');
+    })
+    .catch(err => {
+      console.error('Lỗi khi lấy tin tức:', err);
+    });
+</script>
+  <script>
+  let allContents = [];
+  let currentPage = 0;
+
+  function fetchAndRenderContents(page = 0) {
+    fetch(`http://localhost:8888/api/contents?page=${page}&size=6`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.code !== 1000 || !data.result) return;
+
+        const { contents, totalPages, currentPage: currentPageNum } = data.result;
+        currentPage = currentPageNum;
+        
+        if (!Array.isArray(contents) || contents.length === 0) return;
+
+        // Main Featured Post (always show the most recent)
+        const main = contents[0];
+        if (main) {
+          document.getElementById('main-featured-post').innerHTML = `
+            <img src="${main.image}" alt="Blog Image" class="img-fluid">
+            <div class="blog-content">
+              <div class="post-meta">
+                <span class="date">${main.publishedAt ? new Date(main.publishedAt).toLocaleDateString('vi-VN') : ''}</span>
+              </div>
+              <h2 class="post-title">
+                <a href="blog-details.html?id=${main.id}" title="${main.title}">${main.title}</a>
+              </h2>
+            </div>
+          `;
+        }
+
+        // Secondary Featured Posts (next 2 most recent)
+        const secondary = contents.slice(1, 3);
+        document.getElementById('secondary-features').innerHTML = secondary.map((item, idx) => `
+          <article class="blog-item" data-aos="fade-up" data-aos-delay="${100 * (idx + 1)}">
+            <img src="${item.image}" alt="Blog Image" class="img-fluid">
+            <div class="blog-content">
+              <div class="post-meta">
+                <span class="date">${item.publishedAt ? new Date(item.publishedAt).toLocaleDateString('vi-VN') : ''}</span>
+                <span class="category">${item.employeeName || ''}</span>
+              </div>
+              <h3 class="post-title">
+                <a href="blog-details.html?id=${item.id}" title="${item.title}">${item.title}</a>
+              </h3>
+            </div>
+          </article>
+        `).join('');
+
+        // Blog Posts Section (remaining posts)
+        const posts = contents.slice(3);
+        document.getElementById('blog-posts-list').innerHTML = posts.map(item => `
+          <div class="col-lg-4">
+            <article>
+              <div class="post-img">
+                <img src="${item.image}" alt="" class="img-fluid">
+              </div>
+              <h2 class="title">
+                <a href="blog-details.html?id=${item.id}">${item.title}</a>
+              </h2>
+              <div class="d-flex align-items-center">
+                <img src="${item.employeeAvatar || 'assets/img/person/person-f-12.webp'}" alt="" class="img-fluid post-author-img flex-shrink-0">
+                <div class="post-meta">
+                  <p class="post-author">${item.employeeName || ''}</p>
+                  <p class="post-date">
+                    <time datetime="${item.publishedAt || ''}">${item.publishedAt ? new Date(item.publishedAt).toLocaleDateString('vi-VN') : ''}</time>
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        `).join('');
+
+        // Render pagination
+        renderPagination(totalPages, currentPage);
+      })
+      .catch(err => {
+        console.error('Lỗi khi lấy tin tức:', err);
+      });
+  }
+
+  function renderPagination(totalPages, currentPage) {
+    const paginationControls = document.getElementById('pagination-controls');
+    let html = '';
+    
+    html += `<li class="${currentPage === 0 ? 'disabled' : ''}">
+      <a href="#" onclick="${currentPage > 0 ? `fetchAndRenderContents(${currentPage - 1}); return false;` : 'return false;'}"><<</a>
+    </li>`;
+
+    for (let i = 0; i < totalPages; i++) {
+      html += `<li>
+        <a href="#" class="${i === currentPage ? 'active' : ''}" 
+           onclick="fetchAndRenderContents(${i}); return false;">${i + 1}</a>
+      </li>`;
+    }
+
+    html += `<li class="${currentPage === totalPages - 1 ? 'disabled' : ''}">
+      <a href="#" onclick="${currentPage < totalPages - 1 ? `fetchAndRenderContents(${currentPage + 1}); return false;` : 'return false;'}">>></a>
+    </li>`;
+
+    paginationControls.innerHTML = html;
+  }
+
+  // Initial load
+  fetchAndRenderContents(0);
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Danh sách Tour</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- lịch -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <!-- =======================================================
+  * Template Name: Tour
+  * Template URL: https://bootstrapmade.com/tour-bootstrap-travel-website-template/
+  * Updated: Jul 01 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+<style>
+footer #footer {
+  margin-top: 30px !important;
+}
+/* Khung tổng thể */
+.tour-filters {
+  background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e8eef5;
+}
+
+/* Nhãn sắp xếp */
+.sort-label {
+  font-weight: 600;
+  color: #2d3748;
+  font-size: 15px;
+  margin-bottom: 10px;
+  display: block;
+  letter-spacing: 0.3px;
+}
+
+/* Input + Select chung */
+.tour-filters input,
+.tour-filters select {
+  width: 100%;
+  height: 50px;
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background: #ffffff;
+  color: #2d3748;
+  font-weight: 500;
+}
+
+/* Hover: sáng hơn */
+.tour-filters input:hover,
+.tour-filters select:hover {
+  border-color: #008080;
+  box-shadow: 0 2px 12px rgba(0, 128, 128, 0.1);
+}
+
+/* Khi focus */
+.tour-filters input:focus,
+.tour-filters select:focus {
+  border-color: #008080;
+  box-shadow: 0 0 0 4px rgba(0, 128, 128, 0.1);
+  outline: none;
+  background: #ffffff;
+}
+
+/* Placeholder */
+.tour-filters input::placeholder {
+  color: #a0aec0;
+  font-weight: 400;
+}
+
+/* Hiển thị số lượng tour */
+#tourCount {
+  color: #718096;
+  font-size: 15px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  background: #f7fafc;
+  border-radius: 8px;
+}
+
+#tourCount::before {
+  content: "📊";
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+/* Responsive spacing */
+@media (max-width: 767px) {
+  .tour-filters {
+    padding: 20px;
+  }
+  
+  .sort-label {
+    font-size: 14px;
+  }
+  
+  .tour-filters select {
+    height: 46px;
+    font-size: 14px;
+  }
+  
+  #tourCount {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+}
+
+/* CSS cho tour-card */
+.tour-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid rgb(207, 207, 207);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  margin: 0 12px 24px 12px;
+  flex: 0 0 calc(33.333% - 24px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  transition: box-shadow 0.2s;
+}
+.tour-card .tour-image {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+}
+.tour-card .tour-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #f5f5f5;
+}
+.tour-card .discount-badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: #ff4d4f;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 2;
+}
+.tour-card .tour-content {
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.tour-card .tour-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: #222;
+}
+.tour-card .tour-location {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 4px;
+}
+.tour-card .tour-date {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 8px;
+}
+.tour-card .tour-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.tour-card .tour-price1 {
+  font-size: 1.25rem;
+  color: #ff6b6b;
+  font-weight: 700;
+  order: 2;
+}
+.tour-action-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+.tour-price-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+.tour-card .tour-compare-price1 {
+  font-size: 1rem;
+  color: #aaa;
+  text-decoration: line-through;
+  font-weight: 400;
+  margin-bottom: 0;
+  order: 1;
+}
+.tour-card .tour-vehicle,
+.tour-card .tour-tickets {
+  font-size: 0.93rem;
+  color: #555;
+  margin-bottom: 4px;
+}
+.tour-card .tour-action {
+  margin-top: 10px;
+  text-align: right;
+}
+.tour-card .btn-detail {
+  background: #008080;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 0.97rem;
+  font-weight: 500;
+  transition: background 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.tour-card .btn-detail:hover {
+  background: #008080;
+  color: #fff;
+}
+@media (max-width: 991px) {
+  .tour-card { flex: 0 0 calc(50% - 24px); }
+}
+@media (max-width: 767px) {
+  .tour-card { flex: 0 0 100%; }
+}
+#pagination {
+  margin: 20px 0;
+}
+
+.pagination {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pagination .page-item {
+  margin: 0;
+}
+
+.pagination .page-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 8px 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.pagination .page-link:hover {
+  border-color: #008080;
+  background: #f0fffe;
+  color: #008080;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 128, 128, 0.15);
+}
+
+.pagination .page-item.active .page-link {
+  background: #008080;
+  border-color: #008080;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 128, 128, 0.3);
+}
+
+.pagination .page-item.disabled .page-link {
+  background: #f5f5f5;
+  border-color: #e0e0e0;
+  color: #999;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.pagination .page-item.disabled .page-link:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Responsive phân trang */
+@media (max-width: 576px) {
+  .pagination {
+    gap: 4px;
+  }
+  
+  .pagination .page-link {
+    min-width: 36px;
+    height: 36px;
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+<body class="index-page">
+  <!-- Header -->
+  <div id="header"></div>
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header').innerHTML = data;
+
+        let account = null;
+        try {
+          account = JSON.parse(sessionStorage.getItem('accountSession'));
+        } catch (e) {
+          sessionStorage.removeItem('accountSession');
+        }
+
+        const btnLogin = document.querySelector('.btn-login');
+
+        if (account && btnLogin) {
+          btnLogin.textContent = 'Đăng xuất';
+          btnLogin.href = '#';
+          btnLogin.onclick = logout;
+        }
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const menuLinks = document.querySelectorAll('#mainMenu a');
+
+        menuLinks.forEach(link => {
+          const linkPage = link.getAttribute('href');
+
+          if (linkPage === currentPage) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      });
+  </script>
+  <script>
+    function logout() {
+      // Xóa token & thông tin user
+      sessionStorage.removeItem('token');
+      sessionStorage.removeItem('accountSession');
+      alert('Bạn đã đăng xuất');
+      window.location.href = 'index.html';
+    }
+  </script>
+  <main class="main">
+    <!-- Page Title -->
+    <div class="page-title dark-background" data-aos="fade" style="background-image: url(https://images.pexels.com/photos/2161449/pexels-photo-2161449.jpeg);">
+      <div class="container position-relative">
+        <h1>Các Tour Du Lịch</h1>
+        <p>Khám phá những trải nghiệm du lịch tuyệt vời với bộ sưu tập tour được tuyển chọn cẩn thận của chúng tôi.</p>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Travel Tours Section -->
+    <section id="travel-tours" class="travel-tours section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        
+        <!-- Sort Filter Section -->
+        <div class="row mb-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="col-12">
+            <div class="tour-filters">
+              <div class="row align-items-end">
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-3 mb-lg-0">
+                  <label for="sortBy" class="sort-label">
+                    <i class="bi bi-funnel"></i> Sắp xếp theo
+                  </label>
+                  <select id="sortBy" class="form-select" onchange="handleSortChange()">
+                    <option value="">Mặc định</option>
+                    <option value="price_asc">Giá tour tăng dần</option>
+                    <option value="price_desc">Giá tour giảm dần</option>
+                    <option value="date_nearest">Ngày khởi hành gần nhất</option>
+                  </select>
+                </div>
+                <div class="col-lg-9 col-md-8 col-sm-6 text-end">
+                  <span id="tourCount"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tour Grid -->
+        <div class="row" data-aos="fade-up" data-aos-delay="600">
+          <div class="col-12">
+            <!-- Thêm div để render danh sách tour -->
+            <div id="tour-list" class="d-flex flex-wrap"></div>
+            <!-- Thêm phân trang -->
+            <div id="pagination" class="d-flex justify-content-center mt-4"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Travel Tours Section -->
+
+  </main>
+
+<footer id="footer" class="footer position-relative dark-background">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="d-flex align-items-center">
+            <span class="sitename">TravelGo</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Số 298 Đường Cầu Diễn, Phường Tây Tựu, Hà Nội</p>
+            <p class="mt-3"><strong>Điện thoại:</strong> <span>0243.7655.999</span></p>
+            <p><strong>Tax:</strong> <span>0123456789</span></p>
+            <p><strong>Email:</strong> <span>helpdesktravelapp@gmail.com</span></p>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Liên kết hữu ích</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Trang chủ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Về chúng tôi</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Dịch vụ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Điều khoản dịch vụ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Dịch vụ của chúng tôi</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Thiết kế web</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Phát triển web</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Quản lý sản phẩm</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Tiếp thị</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12">
+          <h4>Theo dõi chúng tôi</h4>
+          <p>Theo dõi để nhận những thông tin, mẹo và khuyến mãi hấp dẫn từ chúng tôi.</p>
+          <div class="social-links d-flex">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Bản quyền</span> <strong class="px-1 sitename">MyWebsite</strong> <span>Mọi quyền được bảo lưu</span>
+      </p>
+      <div class="credits">
+        Thiết kế bởi <a href="https://bootstrapmade.com/">Nhóm 5 - Lập trình web bằng Java</a>
+      </div>
+    </div>
+
+</footer>
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+  <!-- Thêm script render tour -->
+<script>
+// Hàm định dạng tiền VND
+function formatVND(amount) {
+  if (typeof amount !== 'number') amount = Number(amount);
+  return amount.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' });
+}
+
+// Hàm định dạng ngày yyyy-mm-dd -> dd/mm/yyyy
+function formatDateVN(dateStr) {
+  if (!dateStr) return '';
+  const d = new Date(dateStr);
+  if (isNaN(d)) return dateStr;
+  return d.toLocaleDateString('vi-VN');
+}
+
+// Hàm render 1 tour card
+function renderAllTourCard(tour) {
+  return `
+    <div class="tour-card mb-4">
+      <div class="tour-image">
+        <img src="${tour.images && tour.images.length ? tour.images[0] : 'https://res.cloudinary.com/ddtccmifs/image/upload/v1763317686/travelgo/avatars/fqwkwbt0ph9ndvwpjfuy.jpg'}" alt="${tour.titleTour}">
+        ${tour.comparatingPrice && tour.price
+            ? `<div class="discount-badge">-${Math.round(
+                ((tour.comparatingPrice - tour.price) / tour.comparatingPrice) * 100
+              )}%</div>`
+            : ''
+        }
+      </div>
+      <div class="tour-content">
+        <div>
+          <div class="tour-title">${tour.titleTour}</div>
+          <div class="tour-location"><i class="fa fa-map-marker-alt"></i> ${tour.located}</div>
+          <div class="tour-date"><i class="fa fa-calendar"></i> ${formatDateVN(tour.dateTour)}</div>
+          <div class="tour-vehicle">
+            <i class="fa ${tour.vehicle === 'Máy bay' ? 'fa-plane' : 'fa-bus'}"></i>
+            ${tour.vehicle}
+          </div>
+          <div class="tour-tickets"><i class="fa fa-ticket-alt"></i> Số vé còn: ${tour.availableTickets}</div>
+        </div>
+        <div class="tour-action-row">
+          <a href="tour-details.html?id=${tour.id}" class="btn-detail">Xem chi tiết</a>
+          <div class="tour-price-group">
+            <span class="tour-price1">${formatVND(tour.price)}</span>
+            ${tour.comparatingPrice && tour.comparatingPrice > tour.price ? `<span class="tour-compare-price1">${formatVND(tour.comparatingPrice)}</span>` : ''}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Hàm render phân trang
+function renderPagination(currentPage, totalPages) {
+  if (totalPages <= 1) return '';
+  
+  let html = '<nav><ul class="pagination">';
+  
+  // Nút Trước
+  html += `<li class="page-item ${currentPage === 0 ? 'disabled' : ''}">
+    <a class="page-link" href="#" onclick="fetchAndRenderTours(${currentPage - 1}); return false;"><<</a>
+  </li>`;
+  
+  // Hiển thị tối đa 5 trang
+  let startPage = Math.max(0, currentPage - 2);
+  let endPage = Math.min(totalPages - 1, currentPage + 2);
+  
+  if (startPage > 0) {
+    html += `<li class="page-item">
+      <a class="page-link" href="#" onclick="fetchAndRenderTours(0); return false;">1</a>
+    </li>`;
+    if (startPage > 1) {
+      html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+    }
+  }
+  
+  for (let i = startPage; i <= endPage; i++) {
+    html += `<li class="page-item ${i === currentPage ? 'active' : ''}">
+      <a class="page-link" href="#" onclick="fetchAndRenderTours(${i}); return false;">${i + 1}</a>
+    </li>`;
+  }
+  
+  if (endPage < totalPages - 1) {
+    if (endPage < totalPages - 2) {
+      html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+    }
+    html += `<li class="page-item">
+      <a class="page-link" href="#" onclick="fetchAndRenderTours(${totalPages - 1}); return false;">${totalPages}</a>
+    </li>`;
+  }
+  
+  // Nút Sau
+  html += `<li class="page-item ${currentPage === totalPages - 1 ? 'disabled' : ''}">
+    <a class="page-link" href="#" onclick="fetchAndRenderTours(${currentPage + 1}); return false;">>></a>
+  </li>`;
+  
+  html += '</ul></nav>';
+  return html;
+}
+
+// Biến lưu trữ trang và sắp xếp hiện tại
+let currentPageGlobal = 0;
+let currentSortGlobal = '';
+
+// Hàm xử lý thay đổi sắp xếp
+function handleSortChange() {
+  const sortValue = document.getElementById('sortBy').value;
+  currentSortGlobal = sortValue;
+  currentPageGlobal = 0;
+  console.log('Đang sắp xếp theo:', sortValue);
+  fetchAndRenderTours(0, sortValue);
+}
+
+// Gọi API và render danh sách tour
+async function fetchAndRenderTours(page = 0, sortValue = '') {
+  try {
+    // Hiển thị loading
+    document.getElementById('tour-list').innerHTML = '<div class="text-center p-5"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Đang tải...</span></div></div>';
+    
+    // Lưu trạng thái hiện tại
+    currentPageGlobal = page;
+    if (sortValue !== undefined && sortValue !== '') {
+      currentSortGlobal = sortValue;
+    }
+    
+    // Xây dựng URL với tham số sắp xếp
+    let url = `http://localhost:8888/api/tours?page=${page}&size=9`;
+    
+    // Thêm tham số sort theo format Spring Boot Pageable
+    if (currentSortGlobal) {
+      let sortParam = '';
+      switch(currentSortGlobal) {
+        case 'price_asc':
+          sortParam = 'price,asc';
+          break;
+        case 'price_desc':
+          sortParam = 'price,desc';
+          break;
+        case 'date_nearest':
+          sortParam = 'dateTour,asc';
+          break;
+      }
+      if (sortParam) {
+        url += `&sort=${sortParam}`;
+      }
+    }
+    
+    console.log('API URL:', url);
+    
+    const res = await fetch(url);
+    const data = await res.json();
+    
+    console.log('Dữ liệu nhận được:', data);
+    
+    if (data.code === 1000 && data.result && Array.isArray(data.result.tours)) {
+      let { tours, currentPage, totalPages, totalItems } = data.result;
+      
+      console.log(`Đã tải ${tours.length} tour (Trang ${currentPage + 1}/${totalPages})`);
+      console.log(`Sắp xếp: ${currentSortGlobal || 'Mặc định'}`);
+      
+      // Render danh sách tour
+      const toursHtml = tours.map(renderAllTourCard).join('');
+      document.getElementById('tour-list').innerHTML = toursHtml;
+      
+      // Render phân trang
+      const paginationHtml = renderPagination(currentPage, totalPages);
+      document.getElementById('pagination').innerHTML = paginationHtml;
+      
+      // Hiển thị số lượng tour
+      const tourCountEl = document.getElementById('tourCount');
+      if (tourCountEl) {
+        tourCountEl.textContent = `Tổng số tour: ${totalItems || tours.length} tour`;
+      }
+      
+      // Scroll lên đầu danh sách tour
+      if (page > 0 || currentSortGlobal !== '') {
+        document.getElementById('travel-tours').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    } else {
+      console.warn('Dữ liệu không hợp lệ:', data);
+      document.getElementById('tour-list').innerHTML = '<div class="text-center p-4 text-warning">Không có tour nào.</div>';
+      document.getElementById('pagination').innerHTML = '';
+      const tourCountEl = document.getElementById('tourCount');
+      if (tourCountEl) tourCountEl.textContent = '';
+    }
+  } catch (e) {
+    console.error('Lỗi khi tải dữ liệu:', e);
+    document.getElementById('tour-list').innerHTML = '<div class="text-center p-4 text-danger"><i class="bi bi-exclamation-triangle"></i> Lỗi tải dữ liệu tour. Vui lòng thử lại sau.</div>';
+    document.getElementById('pagination').innerHTML = '';
+  }
+}
+
+// Gọi khi trang load
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('Đang tải tour...');
+  fetchAndRenderTours(0);
+});
+</script>
+</body>
+</html>

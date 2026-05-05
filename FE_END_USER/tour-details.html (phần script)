@@ -1,0 +1,72 @@
+// Thêm authFetch helper (nếu chưa có)
+async function authFetch(url, options = {}) {
+  const account = JSON.parse(sessionStorage.getItem('accountSession'));
+
+  if (!account?.token) {
+    alert('Vui lòng đăng nhập để thực hiện chức năng này!');
+    window.location.href = 'login-register.html';
+    throw new Error('No token');
+  }
+
+  const headers = {
+    ...(options.headers || {}),
+    'Authorization': `Bearer ${account.token}`
+  };
+
+  if (!(options.body instanceof FormData)) {
+    headers['Content-Type'] = 'application/json';
+  }
+
+  const response = await fetch(url, {
+    ...options,
+    headers
+  });
+
+  if (response.status === 401 || response.status === 403) {
+    sessionStorage.removeItem('accountSession');
+    alert('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại!');
+    window.location.href = 'login-register.html';
+    throw new Error('Unauthorized');
+  }
+
+  return response;
+}
+
+// Sửa lại function addToFavorite
+async function addToFavorite(tourId) {
+  const account = JSON.parse(sessionStorage.getItem('accountSession'));
+  
+  if (!account || !account.accountId) {
+    alert('Vui lòng đăng nhập để thêm tour vào yêu thích!');
+    window.location.href = 'login-register.html';
+    return;
+  }
+
+  try {
+    const response = await authFetch(
+      `http://localhost:8888/api/carts/item/${tourId}/account/${account.accountId}`,
+      {
+        method: 'POST'
+      }
+    );
+
+    if (response.ok || response.status === 201) {
+      alert('Đã thêm tour vào danh sách yêu thích!');
+      // Có thể cập nhật UI nút yêu thích ở đây
+      const favoriteBtn = document.querySelector('.btn-favorite');
+      if (favoriteBtn) {
+        favoriteBtn.innerHTML = '<i class="bi bi-heart-fill"></i> Đã yêu thích';
+        favoriteBtn.classList.add('active');
+        favoriteBtn.disabled = true;
+      }
+    } else {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || 'Thêm vào yêu thích thất bại');
+    }
+  } catch (error) {
+    console.error('Lỗi khi thêm vào yêu thích:', error);
+    if (error.message !== 'Unauthorized' && error.message !== 'No token') {
+      alert(error.message || 'Không thể thêm tour vào yêu thích. Vui lòng thử lại!');
+    }
+  }
+}

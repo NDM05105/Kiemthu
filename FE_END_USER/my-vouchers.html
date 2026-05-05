@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Voucher của tôi</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    /* Hero Profile Section */
+    .profile-hero {
+      position: relative;
+      height: 50vh;
+      background: linear-gradient(135deg, rgba(0, 128, 128, 0.9), rgba(0, 102, 102, 0.9)),
+                  url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200') center/cover;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+      backdrop-filter: blur(2px);
+    }
+
+    .profile-hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      gap: 30px;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .profile-hero-avatar {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      background: #fff;
+    }
+
+    .profile-hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-hero-info {
+      flex: 1;
+      color: #fff;
+      padding-bottom: 20px;
+    }
+
+    .profile-hero-name {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .profile-hero-quote {
+      font-size: 16px;
+      font-style: italic;
+      margin-bottom: 15px;
+      opacity: 0.95;
+    }
+
+    .profile-hero-meta {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .profile-rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      padding: 8px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .profile-rank-badge i {
+      font-size: 18px;
+    }
+
+    .profile-stats {
+      display: flex;
+      gap: 20px;
+    }
+
+    .profile-stat-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .profile-stat-item i {
+      font-size: 16px;
+    }
+
+    /* Journey Container */
+    .journey-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px 20px;
+    }
+
+    .journey-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    /* Journey Sidebar */
+    .journey-sidebar {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 100px;
+    }
+
+    .journey-nav {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .journey-nav li {
+      margin-bottom: 8px;
+    }
+
+    .journey-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      color: #666;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .journey-nav-item i {
+      font-size: 20px;
+      width: 24px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .journey-nav-item:hover {
+      background: #f8f9fa;
+      color: #008080;
+      transform: translateX(5px);
+    }
+
+    .journey-nav-item.active {
+      background: linear-gradient(135deg, #008080, #006666);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(0, 128, 128, 0.3);
+    }
+
+    .journey-nav-item.active i {
+      transform: scale(1.1);
+    }
+
+    /* Journey Content */
+    .journey-content {
+      background: #fff;
+      border-radius: 15px;
+      padding: 35px;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .journey-content-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .journey-content-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #333;
+      margin: 0;
+    }
+
+    .voucher-subtitle {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    /* Filter Section */
+    .filter-section {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: #f8f9fa;
+      border: 2px solid #e0e0e0;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: #666;
+    }
+
+    .filter-btn:hover {
+      background: #fff;
+      border-color: #008080;
+      color: #008080;
+      transform: translateY(-2px);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #008080, #006666);
+      color: #fff;
+      border-color: #008080;
+      box-shadow: 0 4px 15px rgba(0, 128, 128, 0.3);
+    }
+
+    .filter-btn i {
+      font-size: 18px;
+    }
+
+    /* Hide old profile sections */
+    .profile-header,
+    .profile-container {
+      display: none;
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-content {
+      background: #fff;
+      border-radius: 20px;
+      padding: 35px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+      animation: modalSlideIn 0.4s;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 8px; 
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .modal-header i {
+      font-size: 28px;
+      color: #008080;
+    }
+
+    .modal-code {
+      background: linear-gradient(135deg, #008080, #006666);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      border-radius: 12px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 15px rgba(0, 128, 128, 0.3);
+    }
+
+    .modal-info {
+      margin-bottom: 25px;
+    }
+
+    .modal-info p {
+      margin-bottom: 12px;
+      color: #666;
+      font-size: 15px;
+    }
+
+    .modal-info strong {
+      color: #333;
+      font-weight: 600;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-copy {
+      flex: 1;
+      padding: 14px;
+      background: linear-gradient(135deg, #008080, #006666);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-copy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 128, 128, 0.4);
+    }
+
+    .btn-close-modal {
+      flex: 1;
+      padding: 14px;
+      background: #fff;
+      color: #666;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-close-modal:hover {
+      background: #f8f9fa;
+      border-color: #ccc;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .journey-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .journey-sidebar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .profile-hero {
+        height: 250px;
+        padding: 0 20px;
+      }
+
+      .profile-hero-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .profile-hero-avatar {
+        width: 120px;
+        height: 120px;
+      }
+
+      .profile-hero-name {
+        font-size: 24px;
+      }
+
+      .profile-hero-meta {
+        justify-content: center;
+      }
+
+      .filter-section {
+        flex-direction: column;
+      }
+
+      .filter-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body class="index-page">
+  <!-- Header -->
+  <div id="header"></div>
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header').innerHTML = data;
+
+        let account = null;
+        try {
+          account = JSON.parse(sessionStorage.getItem('accountSession'));
+        } catch (e) {
+          sessionStorage.removeItem('accountSession');
+        }
+
+        const btnLogin = document.querySelector('.btn-login');
+
+        if (account && btnLogin) {
+          btnLogin.textContent = 'Đăng xuất';
+          btnLogin.href = '#';
+          btnLogin.onclick = logout;
+        }
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const menuLinks = document.querySelectorAll('#mainMenu a');
+
+        menuLinks.forEach(link => {
+          const linkPage = link.getAttribute('href');
+
+          if (linkPage === currentPage) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      });
+  </script>
+  <script>
+    function logout() {
+      // Xóa token & thông tin user
+      sessionStorage.removeItem('token');
+      sessionStorage.removeItem('accountSession');
+      alert('Bạn đã đăng xuất');
+      window.location.href = 'index.html';
+    }
+  </script>
+
+  <main>
+    <!-- Hero Profile Section -->
+    <section class="profile-hero">
+      <div class="profile-hero-overlay"></div>
+      <div class="profile-hero-content">
+        <div class="profile-hero-avatar">
+          <img src="https://i.pinimg.com/474x/3d/b7/9e/3db79e59b9052890ea1ffbef0f3970cc.jpg" alt="Avatar" id="heroAvatar">
+        </div>
+        <div class="profile-hero-info">
+          <h1 class="profile-hero-name" id="heroName">Đang tải...</h1>
+          <p class="profile-hero-quote">"Mỗi chuyến đi là một câu chuyện"</p>
+          <div class="profile-hero-meta">
+            <div class="profile-rank-badge" id="heroRank">
+              <i class="bi bi-award-fill"></i>
+              <span>Đồng</span>
+            </div>
+            <div class="profile-stats">
+              <div class="profile-stat-item">
+                <i class="bi bi-ticket-perforated-fill"></i>
+                <span id="voucherCount">0 voucher</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey Container -->
+    <div class="journey-container">
+      <div class="journey-layout">
+        <!-- Journey Sidebar -->
+        <aside class="journey-sidebar">
+          <ul class="journey-nav">
+            <li>
+              <a href="profile.html" class="journey-nav-item">
+                <i class="bi bi-person-circle"></i>
+                <span>Thông tin cá nhân</span>
+              </a>
+            </li>
+            <li>
+              <a href="change-password.html" class="journey-nav-item">
+                <i class="bi bi-shield-lock"></i>
+                <span>Đổi mật khẩu</span>
+              </a>
+            </li>
+            <li>
+              <a href="booking-history.html" class="journey-nav-item">
+                <i class="bi bi-suitcase-lg"></i>
+                <span>Lịch sử đặt tour</span>
+              </a>
+            </li>
+            <li>
+              <a href="my-vouchers.html" class="journey-nav-item active">
+                <i class="bi bi-ticket-perforated"></i>
+                <span>Voucher của tôi</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Journey Content -->
+        <div class="journey-content">
+          <div class="journey-content-header">
+            <h2><i class="bi bi-ticket-perforated"></i> Voucher của tôi</h2>
+          </div>
+
+          <p class="voucher-subtitle">Quản lý và sử dụng voucher giảm giá của bạn</p>
+
+          <!-- Filter Section -->
+          <div class="filter-section">
+            <button class="filter-btn active" onclick="filterVouchers('all')">
+              <i class="bi bi-ticket-detailed"></i> Tất cả (<span id="countAll">0</span>)
+            </button>
+            <button class="filter-btn" onclick="filterVouchers('active')">
+              <i class="bi bi-check-circle"></i> Còn hạn (<span id="countActive">0</span>)
+            </button>
+            <button class="filter-btn" onclick="filterVouchers('expired')">
+              <i class="bi bi-x-circle"></i> Hết hạn (<span id="countExpired">0</span>)
+            </button>
+          </div>
+
+          <!-- Voucher Grid -->
+          <div class="voucher-grid" id="voucherGrid">
+            <!-- Voucher cards will be inserted here -->
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="emptyState" style="display: none;">
+            <i class="bi bi-ticket-perforated"></i>
+            <h3>Chưa có voucher nào</h3>
+            <p>Bạn chưa có voucher nào. Hãy khám phá các ưu đãi hấp dẫn của chúng tôi!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Detail -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <i class="bi bi-gift"></i>
+        <h2>Thông tin Voucher</h2>
+      </div>
+
+      <div class="modal-code" id="modalCode">
+        SUMMER2025
+      </div>
+
+      <div class="modal-info">
+        <p><strong>Tên voucher:</strong> <span id="modalTitle">-</span></p>
+        <p><strong>Giảm giá:</strong> <span id="modalDiscount">-</span></p>
+        <p><strong>Mô tả:</strong> <span id="modalDescription">-</span></p>
+        <p><strong>Có hiệu lực:</strong> <span id="modalDate">-</span></p>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-copy" onclick="copyVoucherCode(event)">
+          <i class="bi bi-clipboard"></i> Sao chép mã
+        </button>
+        <button class="btn-close-modal" onclick="closeModal()">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let accountSession;
+    let voucherData = [];
+    let currentFilter = 'all';
+    let selectedVoucher = null;
+
+    // Helper function để gọi API có authentication
+    async function authFetch(url, options = {}) {
+      const account = JSON.parse(sessionStorage.getItem('accountSession'));
+
+      if (!account?.token) {
+        alert('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại!');
+        window.location.href = 'login-register.html';
+        throw new Error('No token');
+      }
+
+      const headers = {
+        ...(options.headers || {}),
+        'Authorization': `Bearer ${account.token}`
+      };
+
+      if (!(options.body instanceof FormData)) {
+        headers['Content-Type'] = 'application/json';
+      }
+
+      const response = await fetch(url, {
+        ...options,
+        headers
+      });
+
+      if (response.status === 401 || response.status === 403) {
+        sessionStorage.removeItem('accountSession');
+        alert('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại!');
+        window.location.href = 'login-register.html';
+        throw new Error('Unauthorized');
+      }
+
+      return response;
+    }
+
+    // Load profile data for hero section
+    async function loadProfileData() {
+      accountSession = JSON.parse(sessionStorage.getItem('accountSession'));
+      
+      if (!accountSession || !accountSession.accountId) {
+        alert("Vui lòng đăng nhập để xem trang này!");
+        window.location.href = "login-register.html";
+        return;
+      }
+
+      const accountId = accountSession.accountId;
+
+      try {
+        const response = await authFetch(`http://localhost:8888/api/user/${accountId}/profile`, {
+          method: 'GET'
+        });
+
+        const data = await response.json();
+        if (data.code === 1000) {
+          const profile = data.result;
+          
+          const heroName = document.getElementById('heroName');
+          const heroRank = document.getElementById('heroRank');
+          const heroAvatar = document.getElementById('heroAvatar');
+
+          if (heroName) {
+            heroName.textContent = profile.fullname || profile.fullName || 'Người dùng';
+          }
+          if (heroRank) {
+            heroRank.innerHTML = `
+              <i class="bi bi-award-fill"></i>
+              <span>${profile.rankDescription || 'Đồng'}</span>
+            `;
+          }
+          if (profile.imageUrl && heroAvatar) {
+            heroAvatar.src = profile.imageUrl;
+          }
+        } else {
+          console.error("Không thể tải thông tin profile:", data.message);
+        }
+      } catch (error) {
+        console.error("Lỗi khi tải profile:", error);
+        if (error.message !== 'Unauthorized' && error.message !== 'No token') {
+          console.error("Đã xảy ra lỗi khi tải thông tin!");
+        }
+      }
+    }
+
+    // Format date
+    function formatDate(dateString) {
+      if (!dateString) return 'Chưa xác định';
+      const date = new Date(dateString);
+      if (isNaN(date.getTime())) return 'Chưa xác định';
+      const day = String(date.getDate()).padStart(2, '0');
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const year = date.getFullYear();
+      return `${day}/${month}/${year}`;
+    }
+
+    // Check if voucher is expired
+    function isExpired(startDate, endDate) {
+      if (!startDate || !endDate) return false;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const end = new Date(endDate);
+      end.setHours(0, 0, 0, 0);
+      return end < today;
+    }
+
+    // Helper function để lấy endDate từ voucher
+    function getEndDate(voucher) {
+      return voucher.end_date || voucher.endDate || voucher.endTime || null;
+    }
+
+    // Helper function để lấy startDate từ voucher
+    function getStartDate(voucher) {
+      return voucher.start_date || voucher.startDate || voucher.startTime || null;
+    }
+
+    // Update counters
+    function updateCounters() {
+      const all = voucherData.length;
+      const active = voucherData.filter(v => {
+        const startDate = getStartDate(v);
+        const endDate = getEndDate(v);
+        return !isExpired(startDate, endDate);
+      }).length;
+      const expired = voucherData.filter(v => {
+        const startDate = getStartDate(v);
+        const endDate = getEndDate(v);
+        return isExpired(startDate, endDate);
+      }).length;
+
+      const countAll = document.getElementById('countAll');
+      const countActive = document.getElementById('countActive');
+      const countExpired = document.getElementById('countExpired');
+
+      if (countAll) countAll.textContent = all;
+      if (countActive) countActive.textContent = active;
+      if (countExpired) countExpired.textContent = expired;
+    }
+
+    // Load vouchers from API
+    async function loadVouchersFromAPI() {
+      try {
+        if (!accountSession || !accountSession.accountId) {
+          alert("Vui lòng đăng nhập để xem voucher!");
+          window.location.href = "login-register.html";
+          return;
+        }
+
+        const response = await authFetch(`http://localhost:8888/api/promotions/account/${accountSession.accountId}`, {
+          method: 'GET'
+        });
+
+        if (!response.ok) throw new Error(`Lỗi: ${response.status}`);
+
+        const data = await response.json();
+
+        // Xử lý response
+        if (Array.isArray(data)) {
+          voucherData = data;
+        } else if (data.result && Array.isArray(data.result)) {
+          voucherData = data.result;
+        } else if (data.content && Array.isArray(data.content)) {
+          voucherData = data.content;
+        } else {
+          voucherData = [];
+        }
+
+        // Update voucher count in hero
+        const voucherCount = document.getElementById('voucherCount');
+        if (voucherCount) {
+          voucherCount.textContent = `${voucherData.length} voucher`;
+        }
+
+        renderVouchers();
+        updateCounters();
+      } catch (error) {
+        console.error('Lỗi khi tải voucher:', error);
+        if (error.message !== 'Unauthorized' && error.message !== 'No token') {
+          voucherData = [];
+          renderVouchers();
+          updateCounters();
+        }
+      }
+    }
+
+    // Render vouchers
+    function renderVouchers() {
+      const voucherGrid = document.getElementById('voucherGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      if (!voucherGrid || !emptyState) return;
+
+      let filteredVouchers = voucherData;
+
+      if (currentFilter === 'active') {
+        filteredVouchers = voucherData.filter(v => {
+          const startDate = getStartDate(v);
+          const endDate = getEndDate(v);
+          return !isExpired(startDate, endDate);
+        });
+      } else if (currentFilter === 'expired') {
+        filteredVouchers = voucherData.filter(v => {
+          const startDate = getStartDate(v);
+          const endDate = getEndDate(v);
+          return isExpired(startDate, endDate);
+        });
+      }
+
+      if (filteredVouchers.length === 0) {
+        voucherGrid.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      voucherGrid.style.display = 'grid';
+      emptyState.style.display = 'none';
+      voucherGrid.innerHTML = '';
+
+      filteredVouchers.forEach((voucher) => {
+        const code = voucher.code || voucher.voucherCode || voucher.promotionCode || '';
+        const percentDecrease = voucher.percent_decrease || voucher.percentDecrease || voucher.discountPercent || 0;
+        const startDate = getStartDate(voucher);
+        const endDate = getEndDate(voucher);
+        const title = voucher.title || voucher.name || voucher.promotionName || 'Voucher';
+        const description = voucher.description || voucher.desc || voucher.detail || '';
+
+        const expired = isExpired(startDate, endDate);
+        const voucherCard = document.createElement('div');
+        voucherCard.className = `voucher-card ${expired ? 'expired' : ''}`;
+        voucherCard.innerHTML = `
+          <div class="voucher-pattern"></div>
+          <div class="voucher-content">
+            <div class="voucher-header">
+              <div class="voucher-code">${code}</div>
+              <div class="voucher-status ${expired ? 'expired' : ''}">
+                ${expired ? 'Hết hạn' : 'Còn hạn'}
+              </div>
+            </div>
+            
+            <div class="voucher-discount">
+              -${percentDecrease}%
+            </div>
+            
+            <div class="voucher-title">${title}</div>
+            <div class="voucher-description">${description}</div>
+            
+            <div class="voucher-footer">
+              <div class="voucher-date">
+                <i class="bi bi-calendar-range"></i>
+                ${formatDate(startDate)} - ${formatDate(endDate)}
+              </div>
+              <button class="btn-use" onclick="useVoucher('${code}')" ${expired ? 'disabled' : ''}>
+                ${expired ? 'Hết hạn' : 'Sử dụng'}
+              </button>
+            </div>
+          </div>
+        `;
+        voucherGrid.appendChild(voucherCard);
+      });
+    }
+
+    // Filter vouchers
+    function filterVouchers(filter) {
+      currentFilter = filter;
+
+      // Update active button
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.closest('.filter-btn').classList.add('active');
+
+      if (filter === 'all') {
+        loadVouchersFromAPI();
+      } else {
+        if (voucherData.length === 0) {
+          loadVouchersFromAPI();
+        } else {
+          renderVouchers();
+        }
+      }
+    }
+
+    // Use voucher (show modal)
+    function useVoucher(code) {
+      selectedVoucher = voucherData.find(v =>
+        (v.code || v.voucherCode || v.promotionCode) === code
+      );
+
+      if (!selectedVoucher) return;
+
+      const codeValue = selectedVoucher.code || selectedVoucher.voucherCode || selectedVoucher.promotionCode || '';
+      const title = selectedVoucher.title || selectedVoucher.name || selectedVoucher.promotionName || 'Voucher';
+      const percentDecrease = selectedVoucher.percent_decrease || selectedVoucher.percentDecrease || selectedVoucher.discountPercent || 0;
+      const description = selectedVoucher.description || selectedVoucher.desc || selectedVoucher.detail || '';
+      const startDate = selectedVoucher.start_date || selectedVoucher.startDate || selectedVoucher.startTime || '';
+      const endDate = selectedVoucher.end_date || selectedVoucher.endDate || selectedVoucher.endTime || '';
+
+      const modalCode = document.getElementById('modalCode');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDiscount = document.getElementById('modalDiscount');
+      const modalDescription = document.getElementById('modalDescription');
+      const modalDate = document.getElementById('modalDate');
+      const modalOverlay = document.getElementById('modalOverlay');
+
+      if (modalCode) modalCode.textContent = codeValue;
+      if (modalTitle) modalTitle.textContent = title;
+      if (modalDiscount) modalDiscount.textContent = `-${percentDecrease}%`;
+      if (modalDescription) modalDescription.textContent = description;
+      if (modalDate) {
+        modalDate.textContent = `${formatDate(startDate)} - ${formatDate(endDate)}`;
+      }
+
+      if (modalOverlay) {
+        modalOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    // Close modal
+    function closeModal() {
+      const modalOverlay = document.getElementById('modalOverlay');
+      if (modalOverlay) {
+        modalOverlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+      selectedVoucher = null;
+    }
+
+    // Copy voucher code
+    function copyVoucherCode(event) {  // Thêm tham số event
+      if (!selectedVoucher) return;
+
+      const code = selectedVoucher.code || selectedVoucher.voucherCode || selectedVoucher.promotionCode || '';
+      
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = event ? event.target.closest('.btn-copy') : document.querySelector('.btn-copy');
+        if (!btn) return;
+        
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="bi bi-check2"></i> Đã sao chép!';
+        btn.style.background = '#033a3aff';
+
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.style.background = '';
+        }, 2000);
+      }).catch(err => {
+        console.error('Lỗi khi copy:', err);
+        alert('Không thể sao chép mã voucher!');
+      });
+    }
+
+    // DOMContentLoaded event
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProfileData();
+      loadVouchersFromAPI();
+
+      // Close modal when clicking overlay
+      const modalOverlay = document.getElementById('modalOverlay');
+      if (modalOverlay) {
+        modalOverlay.addEventListener('click', function (e) {
+          if (e.target === this) {
+            closeModal();
+          }
+        });
+      }
+    });
+  </script>
+
+  <footer id="footer" class="footer position-relative dark-background">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="d-flex align-items-center">
+            <span class="sitename">TravelGo</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Số 298 Đường Cầu Diễn, Phường Tây Tựu, Hà Nội</p>
+            <p class="mt-3"><strong>Điện thoại:</strong> <span>0243.7655.999</span></p>
+            <p><strong>Tax:</strong> <span>0123456789</span></p>
+            <p><strong>Email:</strong> <span>helpdesktravelapp@gmail.com</span></p>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Liên kết hữu ích</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Trang chủ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Về chúng tôi</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Dịch vụ</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Điều khoản dịch vụ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Dịch vụ của chúng tôi</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Thiết kế web</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Phát triển web</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Quản lý sản phẩm</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Tiếp thị</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12">
+          <h4>Theo dõi chúng tôi</h4>
+          <p>Theo dõi để nhận những thông tin, mẹo và khuyến mãi hấp dẫn từ chúng tôi.</p>
+          <div class="social-links d-flex">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Bản quyền</span> <strong class="px-1 sitename">MyWebsite</strong> <span>Mọi quyền được bảo lưu</span>
+      </p>
+      <div class="credits">
+        Thiết kế bởi <a href="https://bootstrapmade.com/">Nhóm 5 - Lập trình web bằng Java</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- File JS của thư viện -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- File JS chính -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
